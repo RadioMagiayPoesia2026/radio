@@ -1,18 +1,14 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Radio Magia y Poesía | Música, Cultura y Energía en Vivo</title>
-    <!-- Tailwind CSS -->
+    <title>Radio Magia y Poesía — En Vivo desde Chile</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Fredoka (alegre) & Inter (legible) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         tailwind.config = {
@@ -20,25 +16,7 @@
                 extend: {
                     fontFamily: {
                         display: ['Fredoka', 'sans-serif'],
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        coral: '#FF6B6B',
-                        turq: '#4ECDC4',
-                        violet: '#8B5CF6',
-                        sunny: '#FFD93D',
-                        pinky: '#FF6B9D',
-                        deep: '#1E1B4B'
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                     }
                 }
             }
@@ -46,272 +24,173 @@
     </script>
     <style>
         body {
-            background: linear-gradient(135deg, #FFF5F7 0%, #F0F9FF 35%, #F5F3FF 70%, #FFFBEB 100%);
-            min-height: 100vh;
-            color: #1E1B4B;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(255, 214, 102, 0.32), transparent 36%),
+                radial-gradient(circle at 90% 12%, rgba(255, 107, 157, 0.25), transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.22), transparent 42%),
+                #fffaf2;
+            color: #1e1b4b;
+            overflow-x: hidden;
         }
-        /* Custom animated equalizer bars */
-        .eq-bar {
-            width: 6px;
-            border-radius: 9999px;
-            transition: height 0.2s ease;
-        }
-        .eq-playing .eq-bar {
-            animation: bounceEq 0.9s infinite ease-in-out alternate;
-        }
-        .eq-playing .eq-bar:nth-child(1) { animation-duration: 0.7s; animation-delay: 0.1s; }
-        .eq-playing .eq-bar:nth-child(2) { animation-duration: 0.5s; animation-delay: 0.3s; }
-        .eq-playing .eq-bar:nth-child(3) { animation-duration: 0.8s; animation-delay: 0.0s; }
-        .eq-playing .eq-bar:nth-child(4) { animation-duration: 0.6s; animation-delay: 0.2s; }
-        .eq-playing .eq-bar:nth-child(5) { animation-duration: 0.9s; animation-delay: 0.4s; }
-        .eq-playing .eq-bar:nth-child(6) { animation-duration: 0.55s; animation-delay: 0.15s; }
-        .eq-playing .eq-bar:nth-child(7) { animation-duration: 0.75s; animation-delay: 0.25s; }
-        .eq-playing .eq-bar:nth-child(8) { animation-duration: 0.65s; animation-delay: 0.05s; }
-
-        @keyframes bounceEq {
-            0% { height: 10px; opacity: 0.6; }
-            100% { height: 48px; opacity: 1; }
-        }
-        .eq-paused .eq-bar {
-            height: 8px !important;
-            opacity: 0.4;
-        }
-
-        /* Glassmorphism vibrant cards */
-        .magic-card {
+        .glass-card {
             background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(12px);
-            border: 2px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 12px 30px -10px rgba(139, 92, 246, 0.15);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 14px 36px -14px rgba(79, 70, 229, 0.16);
         }
-        .magic-gradient {
-            background: linear-gradient(120deg, #FF6B6B, #FF6B9D, #8B5CF6, #4ECDC4);
+        .festive-card {
+            background:
+                radial-gradient(circle at top right, rgba(239, 68, 68, 0.12), transparent 42%),
+                radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.14), transparent 45%),
+                rgba(255, 255, 255, 0.94);
+            border: 2px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 18px 40px -18px rgba(185, 28, 28, 0.22);
+        }
+        .hero-gradient {
+            background: linear-gradient(125deg, #ff4d8d 0%, #ff8a3d 36%, #ffd13b 72%, #2ec4b6 100%);
             background-size: 200% 200%;
-            animation: gradShift 8s ease infinite;
+            animation: gradientFlow 12s ease infinite;
         }
-        @keyframes gradShift {
+        @keyframes gradientFlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-        /* Range sliders */
-        input[type="range"] {
-            accent-color: #8B5CF6;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
+        .custom-scroll::-webkit-scrollbar {
             width: 8px;
+            height: 8px;
         }
-        ::-webkit-scrollbar-track {
-            background: #F5F3FF;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(#FF6B9D, #8B5CF6);
-            border-radius: 9999px;
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.35);
+            border-radius: 999px;
         }
     </style>
 </head>
-<body class="pb-28">
+<body class="pb-28 antialiased">
 
-    <!-- Hidden HTML5 Audio element for live streaming -->
-    <audio id="radioAudio" preload="none" crossorigin="anonymous">
-        <source src="https://streaming.viphosting.cl:8236/stream" type="audio/mpeg">
-    </audio>
-
-    <!-- Notification Toast (replaces alert) -->
-    <div id="toast" class="fixed top-20 right-4 z-50 transform translate-x-[130%] transition-transform duration-300 bg-white border-2 border-violet/30 shadow-2xl rounded-2xl p-4 flex items-center gap-3 max-w-sm">
-        <div id="toastIcon" class="w-10 h-10 rounded-xl bg-violet/15 text-violet flex items-center justify-center shrink-0">
-            <i data-lucide="sparkles" class="w-5 h-5"></i>
-        </div>
-        <div>
-            <h4 id="toastTitle" class="font-display font-bold text-sm text-deep">Radio Magia y Poesía</h4>
-            <p id="toastMessage" class="text-xs text-slate-600">¡Bienvenido a la señal mágica!</p>
-        </div>
-    </div>
-
-    <!-- Sticky Navbar -->
-    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-violet/15 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <!-- Brand -->
-            <a href="#inicio" class="flex items-center gap-2.5 group">
-                <div class="w-10 h-10 rounded-2xl magic-gradient flex items-center justify-center text-white shadow-md group-hover:scale-105 transition">
-                    <i data-lucide="radio" class="w-5 h-5"></i>
+    <!-- Barra de navegación superior -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-amber-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="#" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-400 to-cyan-400 flex items-center justify-center text-white shadow-md">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
                 </div>
                 <div class="leading-tight">
-                    <span class="font-display font-bold text-lg sm:text-xl bg-clip-text text-transparent bg-gradient-to-r from-coral via-violet to-turq">
-                        Magia y Poesía
+                    <span class="font-display font-bold text-lg sm:text-xl bg-gradient-to-r from-rose-600 via-purple-600 to-cyan-600 bg-clip-text text-transparent block">
+                        Radio Magia y Poesía
                     </span>
-                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-slate-500">Radio Online · Chile</span>
+                    <span class="text-[11px] font-semibold text-slate-500 hidden sm:block">Señal Online • Chile</span>
                 </div>
             </a>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center gap-1.5 font-display font-medium text-sm">
-                <a href="#inicio" class="px-3.5 py-2 rounded-xl hover:bg-coral/10 hover:text-coral transition">En Vivo</a>
-                <a href="#tiempo" class="px-3.5 py-2 rounded-xl hover:bg-turq/15 hover:text-teal-700 transition">Tiempo Chile</a>
-                <a href="#noticias" class="px-3.5 py-2 rounded-xl hover:bg-violet/10 hover:text-violet transition">Noticias</a>
-                <a href="#horoscopo" class="px-3.5 py-2 rounded-xl hover:bg-pinky/15 hover:text-pink-700 transition">Horóscopo</a>
-                <a href="#navidad" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-red-500 via-emerald-600 to-amber-500 text-white shadow-md hover:opacity-95 transition flex items-center gap-1.5">
-                    <i data-lucide="gift" class="w-4 h-4"></i> Saludos de Navidad
+            <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-700">
+                <a href="#clima" class="px-3 py-2 rounded-xl hover:bg-amber-100/70 transition">El Tiempo</a>
+                <a href="#noticias" class="px-3 py-2 rounded-xl hover:bg-rose-100/70 transition">Noticias</a>
+                <a href="#horoscopo" class="px-3 py-2 rounded-xl hover:bg-purple-100/70 transition">Horóscopo</a>
+                <a href="#navidad" class="px-3 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 transition flex items-center gap-1.5">
+                    <span>🎄</span> Saludos de Navidad
                 </a>
             </nav>
 
-            <!-- Live mini status button -->
-            <button onclick="togglePlay()" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-coral/10 text-coral font-display font-semibold text-xs sm:text-sm hover:bg-coral hover:text-white transition">
-                <span id="navDot" class="w-2.5 h-2.5 rounded-full bg-coral animate-ping"></span>
-                <span id="navStatusText">ESCUCHAR</span>
+            <button id="headerPlayBtn" onclick="toggleRadio()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-display font-semibold text-sm shadow-md hover:brightness-105 active:scale-95 transition flex items-center gap-2">
+                <i id="headerPlayIcon" data-lucide="play" class="w-4 h-4 fill-current"></i>
+                <span id="headerPlayText">Escuchar</span>
             </button>
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-16">
-
-        <!-- 1. HERO & LIVE STREAMING PLAYER -->
-        <section id="inicio" class="relative overflow-hidden rounded-[2.5rem] magic-gradient p-1 shadow-2xl">
-            <div class="bg-white/92 backdrop-blur-xl rounded-[2.3rem] p-6 sm:p-10">
-                <!-- Hero Info -->
-                <div class="space-y-5 max-w-4xl">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-sunny/30 to-coral/20 border border-coral/30 text-coral font-display font-semibold text-sm">
-                        <span class="relative flex h-3 w-3">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-3 w-3 bg-coral"></span>
-                        </span>
-                        <span id="heroBadgeText">SEÑAL EN VIVO · TRANSMITIENDO DESDE CHILE</span>
-                    </div>
-
-                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-tight text-deep">
-                        Siente la <span class="bg-clip-text text-transparent bg-gradient-to-r from-coral via-pinky to-violet">Magia</span> y la <span class="bg-clip-text text-transparent bg-gradient-to-r from-turq to-violet">Poesía</span> en cada canción
-                    </h1>
-
-                    <p class="text-slate-600 text-base sm:text-lg max-w-2xl">
-                        Tu compañía alegre de todos los días: música para el alma, el clima actualizado de todo Chile, noticias musicales nacionales e internacionales, horóscopo y nuestro muro de saludos navideños.
-                    </p>
-
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <button id="heroPlayBtn" onclick="togglePlay()" class="flex items-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-coral via-pinky to-violet text-white font-display font-bold text-lg shadow-xl hover:scale-[1.03] active:scale-95 transition">
-                            <i data-lucide="play" id="heroPlayIcon" class="w-6 h-6 fill-current"></i>
-                            <span id="heroPlayText">Escuchar Radio en Vivo</span>
-                        </button>
-                        <button onclick="retryStream()" class="flex items-center gap-2 px-5 py-4 rounded-2xl bg-slate-100 hover:bg-turq/20 text-deep font-display font-semibold text-sm transition">
-                            <i data-lucide="refresh-cw" class="w-4 h-4"></i> Reconectar señal
-                        </button>
-                    </div>
-
-                    <!-- Error/Buffering Alert -->
-                    <div id="streamErrorBox" class="hidden p-3 rounded-xl bg-coral/15 border border-coral/35 text-xs text-red-800 flex items-center justify-between gap-2 max-w-xl">
-                        <span id="streamErrorText">Conectando con la señal...</span>
-                        <button onclick="retryStream()" class="px-2.5 py-1 rounded-lg bg-coral text-white font-bold shrink-0">Reintentar</button>
-                    </div>
+    <!-- Portada principal -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+        <div class="hero-gradient rounded-[2rem] p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+            <div class="relative z-10 w-full flex flex-col items-center text-center space-y-4">
+                <div class="w-full px-5 py-3.5 rounded-2xl bg-white/25 backdrop-blur-sm text-sm sm:text-base font-extrabold tracking-widest flex items-center justify-center gap-2.5 text-center">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-ping shrink-0"></span>
+                    <span>TRANSMITIENDO EN VIVO</span>
+                </div>
+                <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight drop-shadow-sm max-w-3xl">
+                    Música, versos y alegría que acompañan tu día
+                </h1>
+                <p class="text-white/95 text-sm sm:text-base font-medium max-w-2xl">
+                    Conéctate a nuestra señal en vivo, revisa el pronóstico de todo Chile, lee noticias nacionales y musicales, consulta tu horóscopo y envía tu saludo navideño en audio.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                    <button id="heroPlayBtn" onclick="toggleRadio()" class="px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-display font-bold text-base shadow-lg hover:scale-[1.02] active:scale-95 transition flex items-center gap-2.5">
+                        <i id="heroPlayIcon" data-lucide="play" class="w-5 h-5 fill-current text-rose-600"></i>
+                        <span id="heroPlayText">Reproducir Radio en Vivo</span>
+                    </button>
+                    <a href="#navidad" class="px-5 py-3.5 rounded-2xl bg-slate-950/25 hover:bg-slate-950/35 backdrop-blur-sm text-white font-display font-semibold text-sm transition flex items-center gap-2">
+                        <span>🎄</span> Subir Saludo de Navidad
+                    </a>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- 2. EL TIEMPO EN CHILE -->
-        <section id="tiempo" class="space-y-6 scroll-mt-24">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+        <!-- El Tiempo en Chile -->
+        <section id="clima" class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-turq/20 text-teal-800 mb-2">
-                        <i data-lucide="sun" class="w-3.5 h-3.5"></i> Pronóstico Nacional
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sky-600 bg-sky-100 px-3 py-1 rounded-full">
+                        <i data-lucide="cloud-sun" class="w-3.5 h-3.5"></i> Pronóstico Nacional
                     </span>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-deep">El Tiempo en Chile</h2>
-                    <p class="text-slate-600 text-sm sm:text-base">Revisa las temperaturas y el pronóstico de todas las ciudades de norte a sur.</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">El Tiempo en Chile</h2>
+                    <p class="text-sm text-slate-600">Ciudades de norte a sur con actualización automática.</p>
                 </div>
-                <button onclick="loadWeatherData()" class="self-start md:self-auto flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border-2 border-turq/40 text-teal-700 font-display font-semibold text-sm hover:bg-turq/10 transition shadow-sm">
-                    <i data-lucide="refresh-cw" id="weatherRefreshIcon" class="w-4 h-4"></i> Actualizar clima
-                </button>
-            </div>
-
-            <!-- Zone Filters & Search -->
-            <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between magic-card p-3 rounded-2xl">
-                <div class="flex flex-wrap gap-2" id="zoneFilters">
-                    <button onclick="filterWeather('Todas')" data-zone="Todas" class="zone-btn px-4 py-2 rounded-xl font-display font-semibold text-sm bg-turq text-white shadow-sm transition">Todas (14)</button>
-                    <button onclick="filterWeather('Norte')" data-zone="Norte" class="zone-btn px-4 py-2 rounded-xl font-display font-semibold text-sm hover:bg-turq/15 text-slate-700 transition">Norte</button>
-                    <button onclick="filterWeather('Centro')" data-zone="Centro" class="zone-btn px-4 py-2 rounded-xl font-display font-semibold text-sm hover:bg-turq/15 text-slate-700 transition">Centro</button>
-                    <button onclick="filterWeather('Sur')" data-zone="Sur" class="zone-btn px-4 py-2 rounded-xl font-display font-semibold text-sm hover:bg-turq/15 text-slate-700 transition">Sur</button>
-                    <button onclick="filterWeather('Austral')" data-zone="Austral" class="zone-btn px-4 py-2 rounded-xl font-display font-semibold text-sm hover:bg-turq/15 text-slate-700 transition">Austral</button>
-                </div>
-                <div class="relative sm:w-64">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="citySearch" oninput="renderWeather()" placeholder="Buscar ciudad..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-100/80 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-turq">
+                <div class="flex flex-wrap items-center gap-2">
+                    <input id="weatherSearch" type="text" oninput="renderWeather()" placeholder="Buscar ciudad..." class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-400">
+                    <div id="zoneFilters" class="flex flex-wrap gap-1.5">
+                        <button onclick="setZone('Todas', this)" class="zone-btn px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white">Todas</button>
+                        <button onclick="setZone('Norte', this)" class="zone-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Norte</button>
+                        <button onclick="setZone('Centro', this)" class="zone-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Centro</button>
+                        <button onclick="setZone('Sur', this)" class="zone-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Sur</button>
+                        <button onclick="setZone('Austral', this)" class="zone-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Austral</button>
+                    </div>
                 </div>
             </div>
-
-            <!-- Weather Grid -->
-            <div id="weatherGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                <!-- Populated by JS -->
-            </div>
+            <div id="weatherGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </section>
 
-        <!-- 3. NOTICIAS MUSICALES -->
-        <section id="noticias" class="space-y-6 scroll-mt-24">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <!-- Noticias de Chile y Música -->
+        <section id="noticias" class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-violet/15 text-violet mb-2">
-                        <i data-lucide="newspaper" class="w-3.5 h-3.5"></i> Actualidad Nacional y Sonora
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-100 px-3 py-1 rounded-full">
+                        <i data-lucide="newspaper" class="w-3.5 h-3.5"></i> Actualidad
                     </span>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-deep">Noticias de Chile y Música</h2>
-                    <p class="text-slate-600 text-sm sm:text-base">Lo último de Chile, la escena musical chilena e internacional en un solo lugar.</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Noticias de Chile y Música</h2>
                 </div>
-
-                <!-- News Tabs -->
-                <div class="flex flex-wrap gap-2 bg-white/80 p-1.5 rounded-2xl border border-violet/15 shadow-sm">
-                    <button onclick="filterNews('Todas')" data-news="Todas" class="news-tab px-4 py-2 rounded-xl font-display font-semibold text-sm bg-violet text-white transition">Todas</button>
-                    <button onclick="filterNews('Chile')" data-news="Chile" class="news-tab px-4 py-2 rounded-xl font-display font-semibold text-sm text-slate-600 hover:bg-violet/10 transition">Chile</button>
-                    <button onclick="filterNews('Nacional')" data-news="Nacional" class="news-tab px-4 py-2 rounded-xl font-display font-semibold text-sm text-slate-600 hover:bg-violet/10 transition">Música Chilena</button>
-                    <button onclick="filterNews('Internacional')" data-news="Internacional" class="news-tab px-4 py-2 rounded-xl font-display font-semibold text-sm text-slate-600 hover:bg-violet/10 transition">Internacional</button>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setNewsCategory('Todas', this)" class="news-tab px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white">Todas</button>
+                    <button onclick="setNewsCategory('Chile', this)" class="news-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Chile</button>
+                    <button onclick="setNewsCategory('Nacional', this)" class="news-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Música Chile</button>
+                    <button onclick="setNewsCategory('Internacional', this)" class="news-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Internacional</button>
                 </div>
             </div>
-
-            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Populated by JS -->
-            </div>
+            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
         </section>
 
-        <!-- 4. HORÓSCOPO DIARIO -->
-        <section id="horoscopo" class="space-y-6 scroll-mt-24">
-            <div class="text-center max-w-2xl mx-auto">
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-pinky/20 text-pink-700 mb-2">
-                    <i data-lucide="moon-star" class="w-3.5 h-3.5"></i> Energía Astral del Día
+        <!-- Horóscopo Diario -->
+        <section id="horoscopo" class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-purple-600 bg-purple-100 px-3 py-1 rounded-full">
+                    <i data-lucide="moon-star" class="w-3.5 h-3.5"></i> Energía del Día
                 </span>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-deep">Horóscopo Mágico</h2>
-                <p class="text-slate-600 text-sm sm:text-base mt-1">Selecciona tu signo para descubrir tu mensaje astral, número de la suerte y canción recomendada.</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Horóscopo Diario</h2>
             </div>
-
-            <!-- Zodiac Grid -->
-            <div id="zodiacGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                <!-- Populated by JS -->
-            </div>
-
-            <!-- Selected Zodiac Highlight Card -->
-            <div id="zodiacDetail" class="magic-card rounded-[2rem] p-6 sm:p-8 border-2 border-pinky/30">
-                <!-- Populated by JS -->
-            </div>
+            <div id="zodiacGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
         </section>
 
-        <!-- 5. SALUDOS DE NAVIDAD -->
-        <section id="navidad" class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-red-50 via-white to-emerald-50 border-2 border-amber-200/80 shadow-xl p-6 sm:p-10 space-y-8 scroll-mt-24">
-            <!-- Subtle decorative festive accents -->
-            <div class="pointer-events-none absolute -top-12 -right-12 w-48 h-48 rounded-full bg-red-400/15 blur-3xl"></div>
-            <div class="pointer-events-none absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-emerald-400/15 blur-3xl"></div>
-            <div class="pointer-events-none absolute top-6 right-10 text-amber-400/40 animate-float">
-                <i data-lucide="sparkles" class="w-10 h-10"></i>
-            </div>
-            <div class="pointer-events-none absolute bottom-10 right-1/3 text-sky-400/30 animate-pulse-slow">
-                <i data-lucide="snowflake" class="w-8 h-8"></i>
-            </div>
-
-            <!-- Section Header -->
-            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <!-- Saludos de Navidad con Supabase -->
+        <section id="navidad" class="festive-card rounded-[2rem] p-6 sm:p-8 space-y-6 relative overflow-hidden">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-500/15 to-amber-400/25 text-red-700 border border-red-200 mb-2">
-                        <i data-lucide="gift" class="w-3.5 h-3.5"></i> Especial Navideño 2026
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-700 bg-red-100 px-3 py-1 rounded-full">
+                        🎄 Especial de Temporada
                     </span>
-                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-deep">
-                        Muro de <span class="bg-clip-text text-transparent bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600">Saludos de Navidad</span>
-                    </h2>
-                    <p class="text-slate-600 text-sm sm:text-base mt-1 max-w-2xl">
-                        Envía tu cariño por la radio. Sube un audio o graba un mensaje corto para saludar a tu familia, amigos o pareja en esta Navidad.
-                    </p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Saludos de Navidad en Audio</h2>
+                    <p class="text-sm text-slate-600">Sube o graba tu saludo navideño, escúchalo en el muro y descárgalo cuando quieras.</p>
                 </div>
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/90 border border-emerald-200 shadow-sm text-emerald-700 font-display font-semibold text-sm self-start md:self-auto">
                     <i data-lucide="heart-handshake" class="w-4 h-4"></i>
@@ -319,565 +198,354 @@
                 </div>
             </div>
 
+            <!-- Estado de conexión con Supabase para diagnóstico -->
+            <div id="supabaseStatusBanner" class="relative z-10 rounded-2xl px-4 py-3 text-xs font-medium bg-amber-50 border border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span id="supabaseStatusText">Verificando conexión con Supabase...</span>
+                <button type="button" onclick="testSupabaseConnection()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-display font-bold hover:bg-amber-100 transition shrink-0">
+                    Probar conexión
+                </button>
+            </div>
+
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Form to Upload or Record Christmas Greeting -->
-                <div class="lg:col-span-5 bg-white/95 backdrop-blur-md rounded-3xl p-6 border-2 border-red-100 shadow-lg space-y-5">
-                    <h3 class="font-display font-bold text-xl flex items-center gap-2 text-deep">
-                        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-red-500 to-amber-500 text-white flex items-center justify-center shadow-sm">
-                            <i data-lucide="send" class="w-4 h-4"></i>
-                        </span>
-                        Envía tu Saludo
+                <!-- Formulario de subida / grabación -->
+                <form id="greetingForm" onsubmit="submitGreeting(event)" class="lg:col-span-5 bg-white/95 rounded-3xl p-5 border border-amber-200/80 shadow-sm space-y-4">
+                    <h3 class="font-display font-bold text-lg text-red-700 flex items-center gap-2">
+                        <i data-lucide="mic" class="w-5 h-5"></i> Enviar tu saludo
                     </h3>
 
-                    <form id="greetingForm" onsubmit="submitGreeting(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Tu nombre *</label>
-                                <input type="text" id="greetName" required placeholder="Ej: Camila Rojas" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Ciudad / Comuna *</label>
-                                <input type="text" id="greetCity" required placeholder="Ej: Rancagua" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                            </div>
-                        </div>
-
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">¿A quién va dedicado? *</label>
-                            <input type="text" id="greetTo" required placeholder="Ej: A mi familia, amigos o pareja" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tu nombre *</label>
+                            <input id="greetingName" type="text" required placeholder="Ej: Camila Rojas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
                         </div>
-
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Mensaje de texto (opcional)</label>
-                            <textarea id="greetMessage" rows="2" placeholder="Escribe unas lindas palabras para acompañar tu audio..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 resize-none"></textarea>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Ciudad / Comuna *</label>
+                            <input id="greetingCity" type="text" required placeholder="Ej: Rancagua" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
                         </div>
+                    </div>
 
-                        <!-- Audio Upload Option -->
-                        <div class="space-y-2">
-                            <label class="block text-xs font-bold text-slate-700">Tu audio navideño *</label>
-                            <label class="block cursor-pointer group">
-                                <input type="file" id="greetingAudioInput" accept=".mp3,.wav,.m4a,.ogg,audio/*" class="hidden" onchange="handleGreetingFileSelect(event)">
-                                <div class="border-2 border-dashed border-emerald-300 group-hover:border-red-400 rounded-2xl p-4 text-center bg-emerald-50/50 group-hover:bg-red-50/50 transition">
-                                    <div class="w-10 h-10 mx-auto rounded-xl bg-emerald-100 text-emerald-700 group-hover:bg-red-100 group-hover:text-red-600 flex items-center justify-center mb-2 transition">
-                                        <i data-lucide="upload-cloud" class="w-5 h-5"></i>
-                                    </div>
-                                    <p id="selectedFileLabel" class="font-display font-semibold text-xs text-deep">Subir audio (.mp3, .wav, .m4a, .ogg)</p>
-                                    <p class="text-[11px] text-slate-500 mt-0.5">O graba un mensaje directo aquí abajo</p>
-                                </div>
-                            </label>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Dedicatoria para *</label>
+                        <input id="greetingTo" type="text" required placeholder="Ej: Mi familia en Valdivia" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mensaje (opcional)</label>
+                        <textarea id="greetingMessage" rows="2" placeholder="¡Felices fiestas para todo el equipo de la radio!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-red-50/70 border border-dashed border-red-300 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-bold text-red-800">Audio del saludo *</label>
+                            <button type="button" id="recordBtn" onclick="toggleRecording()" class="px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700 transition flex items-center gap-1.5">
+                                <i data-lucide="circle-dot" class="w-3.5 h-3.5"></i>
+                                <span id="recordBtnText">Grabar voz</span>
+                            </button>
                         </div>
-
-                        <!-- Quick Microphone Recorder -->
-                        <div class="rounded-2xl bg-gradient-to-r from-red-50 via-amber-50 to-emerald-50 p-3.5 border border-amber-200/70 space-y-2.5">
-                            <div class="flex items-center justify-between">
-                                <span class="font-display font-semibold text-xs flex items-center gap-1.5 text-deep">
-                                    <i data-lucide="mic" class="w-4 h-4 text-red-500"></i> Grabar desde el micrófono
-                                </span>
-                                <span id="recTimer" class="text-xs font-mono font-bold text-slate-500">00:00</span>
+                        <input id="greetingAudioFile" type="file" accept="audio/*" onchange="handleAudioFileChange(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-900 hover:file:bg-amber-200">
+                        <div id="pendingAudioPreview" class="hidden space-y-2 pt-1">
+                            <div class="flex items-center justify-between text-xs text-emerald-800 font-semibold">
+                                <span id="pendingAudioName" class="truncate">audio.mp3</span>
+                                <button type="button" onclick="clearPendingAudio()" class="text-red-600 hover:underline ml-2">Quitar</button>
                             </div>
-                            <div class="flex gap-2">
-                                <button type="button" id="btnStartRec" onclick="startRecording()" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-red-500 to-amber-500 text-white font-display font-semibold text-xs shadow-sm hover:opacity-95 transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="circle" class="w-3.5 h-3.5 fill-current"></i> Grabar
-                                </button>
-                                <button type="button" id="btnStopRec" onclick="stopRecording()" disabled class="flex-1 py-2 px-3 rounded-xl bg-slate-200 text-slate-500 font-display font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-not-allowed">
-                                    <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i> Detener
-                                </button>
-                            </div>
+                            <audio id="pendingAudioPlayer" controls class="w-full h-9"></audio>
                         </div>
+                    </div>
 
-                        <!-- Preview selected/recorded audio before publishing -->
-                        <div id="pendingAudioBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3 space-y-2">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="font-bold text-emerald-800 flex items-center gap-1.5 truncate">
-                                    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
-                                    <span id="pendingAudioName" class="truncate">Audio listo</span>
-                                </span>
-                                <button type="button" onclick="clearPendingAudio()" class="text-red-500 hover:underline font-semibold shrink-0 ml-2">Quitar</button>
-                            </div>
-                            <audio id="pendingAudioPreview" controls class="w-full h-9 rounded-lg"></audio>
-                        </div>
+                    <button type="submit" id="submitGreetingBtn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-emerald-600 text-white font-display font-bold text-sm shadow-md hover:brightness-105 active:scale-[0.99] transition">
+                        Publicar Saludo de Navidad
+                    </button>
+                </form>
 
-                        <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 text-white font-display font-bold text-sm shadow-lg hover:scale-[1.01] active:scale-95 transition flex items-center justify-center gap-2">
-                            <i data-lucide="sparkles" class="w-4 h-4"></i> Publicar Saludo de Navidad
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Christmas Greetings Wall -->
+                <!-- Muro de saludos -->
                 <div class="lg:col-span-7 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="font-display font-bold text-xl text-deep flex items-center gap-2">
-                            <i data-lucide="music-4" class="w-5 h-5 text-emerald-600"></i> Saludos de nuestros oyentes
-                        </h3>
-                        <span class="text-xs text-slate-500 flex items-center gap-1">
-                            <i data-lucide="snowflake" class="w-3.5 h-3.5 text-sky-400"></i> ¡Escúchalos y comparte la magia!
-                        </span>
-                    </div>
-
-                    <div id="greetingsWall" class="space-y-4">
-                        <!-- Populated by JS -->
-                    </div>
+                    <div id="greetingsList" class="grid grid-cols-1 gap-4"></div>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- News Modal -->
-    <div id="newsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-deep/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 relative space-y-4">
-            <button onclick="closeNewsModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-coral hover:text-white flex items-center justify-center transition">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
-            <div class="flex items-center gap-2">
-                <span id="modalBadge" class="text-xs font-bold uppercase px-3 py-1 rounded-full"></span>
-                <span id="modalDate" class="text-xs text-slate-500"></span>
-            </div>
-            <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-deep"></h3>
-            <div id="modalColorBar" class="h-2 w-24 rounded-full"></div>
-            <p id="modalBody" class="text-slate-700 leading-relaxed text-sm sm:text-base whitespace-pre-line"></p>
-            <div class="pt-4 border-t border-slate-100 flex justify-end">
-                <button onclick="closeNewsModal()" class="px-5 py-2.5 rounded-xl bg-violet text-white font-display font-semibold text-sm hover:opacity-90 transition">Cerrar lectura</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Fixed Bottom Mini Player -->
-    <div class="fixed bottom-0 left-0 right-0 z-40 bg-deep/95 backdrop-blur-lg text-white border-t border-white/10 shadow-2xl">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
-                <button onclick="togglePlay()" class="w-11 h-11 rounded-xl bg-gradient-to-tr from-coral via-pinky to-sunny text-deep flex items-center justify-center shadow-lg hover:scale-105 transition shrink-0">
-                    <i data-lucide="play" id="miniPlayIcon" class="w-5 h-5 fill-current"></i>
-                </button>
-                <div class="min-w-0">
-                    <h4 id="miniNowPlayingTitle" class="font-display font-bold text-sm truncate">Radio Magia y Poesía</h4>
-                    <p id="miniStatus" class="text-xs text-indigo-200 truncate">Señal en vivo · Haz clic en Play para escuchar</p>
+    <!-- Modal de lectura de noticias -->
+    <div id="newsModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="modalNewsCategory" class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700"></span>
+                    <h3 id="modalNewsTitle" class="font-display text-2xl font-bold text-slate-900 mt-2"></h3>
                 </div>
+                <button onclick="closeNewsModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p id="modalNewsBody" class="text-slate-700 text-sm leading-relaxed whitespace-pre-line"></p>
+        </div>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div id="toast" class="fixed bottom-24 right-4 z-50 hidden max-w-sm bg-slate-900 text-white rounded-2xl px-4 py-3 shadow-2xl border border-white/15 items-start gap-3">
+        <i id="toastIcon" data-lucide="sparkles" class="w-5 h-5 text-amber-300 shrink-0 mt-0.5"></i>
+        <div class="text-xs">
+            <p id="toastTitle" class="font-bold text-sm"></p>
+            <p id="toastMessage" class="text-slate-300 mt-0.5"></p>
+        </div>
+    </div>
+
+    <!-- Barra reproductora fija inferior (solo reproductor) -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 text-white backdrop-blur-md border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+            <button id="barPlayBtn" onclick="toggleRadio()" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-400 text-slate-950 flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition shrink-0">
+                <i id="barPlayIcon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+            </button>
+
+            <div class="min-w-0 flex-1 text-center">
+                <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Sonando ahora</p>
+                <p id="nowPlayingTitle" class="font-display font-semibold text-sm sm:text-base truncate">Radio Magia y Poesía — En Vivo</p>
             </div>
 
-            <div class="hidden sm:flex items-center gap-3 w-48">
-                <button onclick="toggleMute()" class="text-indigo-200 hover:text-white transition">
-                    <i data-lucide="volume-2" id="miniMuteIcon" class="w-4 h-4"></i>
-                </button>
-                <input type="range" id="miniVolumeSlider" min="0" max="1" step="0.01" value="0.85" oninput="setVolume(this.value)" class="w-full h-1.5 rounded-lg cursor-pointer">
+            <div class="flex items-center gap-2 w-28 sm:w-36 shrink-0">
+                <i data-lucide="volume-2" class="w-4 h-4 text-slate-300 shrink-0"></i>
+                <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.85" oninput="setVolume(this.value)" class="w-full accent-amber-400 cursor-pointer">
             </div>
         </div>
     </div>
 
-    <!-- Application Logic -->
-    <script>
-        // ==========================================
-        // 0. INITIALIZATION & TOAST
-        // ==========================================
-        lucide.createIcons();
+    <audio id="radioAudio" preload="none" crossorigin="anonymous"></audio>
 
-        function showToast(title, message, icon = 'sparkles') {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastTitle').textContent = title;
-            document.getElementById('toastMessage').textContent = message;
-            document.getElementById('toastIcon').innerHTML = `<i data-lucide="${icon}" class="w-5 h-5"></i>`;
-            lucide.createIcons();
-            toast.classList.remove('translate-x-[130%]');
-            setTimeout(() => toast.classList.add('translate-x-[130%]'), 3800);
+    <script>
+        // Configuración de streaming
+        const STREAM_URL = 'https://streaming.viphosting.cl:8236/stream';
+        const STREAM_BASE = 'https://streaming.viphosting.cl:8236';
+
+        // Configuración de Supabase
+        const SUPABASE_URL = 'https://vqnrmbxcymtfvqipxgud.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_4A7geNKgYAl6F23rdgo2AQ_kKJCH8Mx';
+        const SUPABASE_BUCKET = 'saludos-navidad';
+        const SUPABASE_TABLE = 'saludos_navidad';
+        const LOCAL_GREETINGS_KEY = 'rmp_christmas_greetings_v1';
+
+        function formatSupabaseError(err, fallback = 'Error de Supabase') {
+            if (!err) return fallback;
+            const parts = [err.message, err.details, err.hint, err.code].filter(Boolean);
+            return parts.length ? parts.join(' | ') : fallback;
         }
 
-        // ==========================================
-        // 1. LIVE RADIO STREAMING
-        // ==========================================
-        const STREAM_URL = 'https://streaming.viphosting.cl:8236/stream';
-        const radioAudio = document.getElementById('radioAudio');
-        let isPlaying = false;
-        let isMuted = false;
+        let supabaseClient = null;
+        try {
+            if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (e) {
+            console.warn('No se pudo inicializar Supabase:', e);
+        }
 
+        // Estado de reproducción
+        let isPlaying = false;
+        const radioAudio = document.getElementById('radioAudio');
         radioAudio.volume = 0.85;
 
-        function updatePlayUI(playing, loading = false, errorMsg = '') {
-            const icons = ['heroPlayIcon', 'miniPlayIcon'];
-            const miniStatus = document.getElementById('miniStatus');
-            const heroPlayText = document.getElementById('heroPlayText');
-            const navStatusText = document.getElementById('navStatusText');
-            const errorBox = document.getElementById('streamErrorBox');
-
-            if (errorMsg) {
-                errorBox.classList.remove('hidden');
-                document.getElementById('streamErrorText').textContent = errorMsg;
-            } else {
-                errorBox.classList.add('hidden');
-            }
-
-            if (loading) {
-                miniStatus.textContent = 'Conectando al streaming...';
-                heroPlayText.textContent = 'Conectando...';
-                return;
-            }
-
-            if (playing) {
-                miniStatus.textContent = 'Reproduciendo en vivo · HD Stereo';
-                heroPlayText.textContent = 'Pausar Radio';
-                navStatusText.textContent = 'EN VIVO';
-                icons.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) { el.setAttribute('data-lucide', 'pause'); }
-                });
-            } else {
-                miniStatus.textContent = 'Señal en pausa · Haz clic en Play';
-                heroPlayText.textContent = 'Escuchar Radio en Vivo';
-                navStatusText.textContent = 'ESCUCHAR';
-                icons.forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) { el.setAttribute('data-lucide', 'play'); }
-                });
-            }
+        function updatePlayUI(playing) {
+            isPlaying = playing;
+            const iconName = playing ? 'pause' : 'play';
+            ['headerPlayIcon', 'heroPlayIcon', 'barPlayIcon'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('data-lucide', iconName);
+            });
+            document.getElementById('headerPlayText').textContent = playing ? 'Pausar' : 'Escuchar';
+            document.getElementById('heroPlayText').textContent = playing ? 'Pausar Radio en Vivo' : 'Reproducir Radio en Vivo';
             lucide.createIcons();
         }
 
-        function togglePlay() {
+        async function toggleRadio() {
             if (!isPlaying) {
-                updatePlayUI(false, true);
-                if (!radioAudio.src || radioAudio.src === window.location.href) {
-                    radioAudio.src = STREAM_URL;
-                }
-                radioAudio.play().then(() => {
-                    isPlaying = true;
+                try {
+                    radioAudio.src = `${STREAM_URL}?t=${Date.now()}`;
+                    await radioAudio.play();
                     updatePlayUI(true);
-                    showToast('¡En Vivo!', 'Conectado a Radio Magia y Poesía.', 'radio');
-                }).catch((err) => {
-                    console.warn('Stream play error:', err);
-                    isPlaying = false;
-                    updatePlayUI(false, false, 'El navegador bloqueó el audio o la señal tarda. Pulsa Reintentar.');
-                });
+                    showToast('En vivo', 'Conectado a Radio Magia y Poesía.', 'radio');
+                } catch (err) {
+                    updatePlayUI(false);
+                    showToast('Reproducción bloqueada', 'Pulsa nuevamente o revisa la conexión del streaming.', 'alert-circle');
+                }
             } else {
                 radioAudio.pause();
-                isPlaying = false;
                 updatePlayUI(false);
             }
         }
 
-        function retryStream() {
-            radioAudio.pause();
-            radioAudio.src = STREAM_URL + '?t=' + Date.now();
-            radioAudio.load();
-            isPlaying = false;
-            togglePlay();
-        }
-
         function setVolume(val) {
-            const v = parseFloat(val);
-            radioAudio.volume = v;
-            document.getElementById('miniVolumeSlider').value = v;
-            if (v > 0 && isMuted) {
-                isMuted = false;
-                radioAudio.muted = false;
-            }
-            updateMuteIcons();
+            radioAudio.volume = Number(val);
         }
 
-        function toggleMute() {
-            isMuted = !isMuted;
-            radioAudio.muted = isMuted;
-            updateMuteIcons();
-        }
-
-        function updateMuteIcons() {
-            const iconName = isMuted || radioAudio.volume === 0 ? 'volume-x' : 'volume-2';
-            const miniMuteIcon = document.getElementById('miniMuteIcon');
-            if (miniMuteIcon) miniMuteIcon.setAttribute('data-lucide', iconName);
-            lucide.createIcons();
-        }
-
-        radioAudio.addEventListener('error', () => {
-            if (isPlaying) {
-                updatePlayUI(false, false, 'Error temporal en la conexión del stream. Intenta reconectar.');
-                isPlaying = false;
-            }
-        });
-
-        // ==========================================
-        // 1B. METADATOS Y CARÁTULA EN TIEMPO REAL
-        // ==========================================
-        const STREAM_ORIGIN = 'https://streaming.viphosting.cl:8236';
-        const DEFAULT_COVER = 'https://placehold.co/200x200/8B5CF6/FFFFFF?text=Magia+y+Poes%C3%ADa';
-        let lastFetchedSong = '';
-
-        function updateNowPlayingUI(title, artist, coverUrl) {
-            const miniTitleEl = document.getElementById('miniNowPlayingTitle');
-            if (miniTitleEl) {
-                miniTitleEl.textContent = title
-                    ? `${title}${artist ? ' · ' + artist : ''}`
-                    : 'Radio Magia y Poesía';
-            }
-        }
-
+        // Metadatos en vivo (solo texto)
         async function fetchNowPlayingMetadata() {
-            if (lastFetchedSong) {
-                updateNowPlayingUI(lastFetchedSong, '', DEFAULT_COVER);
+            const endpoints = [
+                `${STREAM_BASE}/stats?sid=1&json=1`,
+                `${STREAM_BASE}/stats?json=1`,
+                `${STREAM_BASE}/status-json.xsl`,
+                `${STREAM_BASE}/currentsong?sid=1`
+            ];
+            for (const url of endpoints) {
+                try {
+                    const res = await fetch(url, { cache: 'no-store' });
+                    if (!res.ok) continue;
+                    const text = await res.text();
+                    let title = '';
+                    try {
+                        const json = JSON.parse(text);
+                        title = json.songtitle || json.icestats?.source?.title || (Array.isArray(json.icestats?.source) ? json.icestats.source[0]?.title : '') || '';
+                    } catch (_) {
+                        if (text && !text.includes('<html') && text.trim().length < 160) {
+                            title = text.trim();
+                        }
+                    }
+                    if (title) {
+                        document.getElementById('nowPlayingTitle').textContent = title;
+                        return;
+                    }
+                } catch (_) {}
             }
         }
 
-        // ==========================================
-        // 2. EL TIEMPO EN CHILE (14 Ciudades + Open-Meteo)
-        // ==========================================
+        // Ciudades de Chile
         const chileCities = [
-            { name: 'Arica', zone: 'Norte', lat: -18.4783, lon: -70.3126, temp: 24, condition: 'Soleado', icon: 'sun', wind: '14 km/h', desc: 'Cielo despejado', color: 'from-sunny to-coral' },
-            { name: 'Iquique', zone: 'Norte', lat: -20.2141, lon: -70.1524, temp: 23, condition: 'Despejado', icon: 'sun', wind: '16 km/h', desc: 'Brisa costera', color: 'from-amber-400 to-coral' },
-            { name: 'Calama', zone: 'Norte', lat: -22.4567, lon: -68.9237, temp: 22, condition: 'Soleado', icon: 'sun', wind: '22 km/h', desc: 'Seco y luminoso', color: 'from-sunny to-orange-500' },
-            { name: 'Antofagasta', zone: 'Norte', lat: -23.6509, lon: -70.3975, temp: 21, condition: 'Parcial', icon: 'cloud-sun', wind: '18 km/h', desc: 'Nubes altas', color: 'from-turq to-sky-400' },
-            { name: 'Copiapó', zone: 'Norte', lat: -27.3668, lon: -70.3322, temp: 26, condition: 'Soleado', icon: 'sun', wind: '12 km/h', desc: 'Tarde cálida', color: 'from-coral to-sunny' },
-            { name: 'La Serena', zone: 'Norte', lat: -29.9027, lon: -71.2519, temp: 19, condition: 'Brisa fresca', icon: 'cloud-sun', wind: '15 km/h', desc: 'Cielo azul', color: 'from-sky-400 to-turq' },
-            { name: 'Valparaíso', zone: 'Centro', lat: -33.0472, lon: -71.6127, temp: 18, condition: 'Brisa marina', icon: 'wind', wind: '20 km/h', desc: 'Neblina matinal', color: 'from-turq to-indigo-400' },
-            { name: 'Santiago', zone: 'Centro', lat: -33.4489, lon: -70.6693, temp: 27, condition: 'Despejado', icon: 'sun', wind: '11 km/h', desc: 'Verano suave', color: 'from-coral to-pinky' },
-            { name: 'Rancagua', zone: 'Centro', lat: -34.1708, lon: -70.7444, temp: 26, condition: 'Soleado', icon: 'sun', wind: '10 km/h', desc: 'Día radiante', color: 'from-sunny to-pinky' },
-            { name: 'Concepción', zone: 'Sur', lat: -36.8201, lon: -73.0444, temp: 19, condition: 'Nubosidad parcial', icon: 'cloud-sun', wind: '17 km/h', desc: 'Ambiente agradable', color: 'from-turq to-violet' },
-            { name: 'Temuco', zone: 'Sur', lat: -38.7359, lon: -72.5904, temp: 20, condition: 'Templado', icon: 'cloud-sun', wind: '13 km/h', desc: 'Brisa del valle', color: 'from-emerald-400 to-turq' },
-            { name: 'Valdivia', zone: 'Sur', lat: -39.8196, lon: -73.2452, temp: 17, condition: 'Chubascos leves', icon: 'cloud-rain', wind: '16 km/h', desc: 'Verde y fresco', color: 'from-sky-500 to-violet' },
-            { name: 'Puerto Montt', zone: 'Austral', lat: -41.4693, lon: -72.9424, temp: 15, condition: 'Nublado', icon: 'cloud', wind: '19 km/h', desc: 'Aire austral', color: 'from-indigo-400 to-turq' },
-            { name: 'Punta Arenas', zone: 'Austral', lat: -53.1638, lon: -70.9171, temp: 11, condition: 'Ventoso', icon: 'wind', wind: '34 km/h', desc: 'Patagonia viva', color: 'from-violet to-sky-500' }
+            { name: 'Arica', zone: 'Norte', lat: -18.4783, lon: -70.3126, temp: 23, desc: 'Despejado', code: 0 },
+            { name: 'Iquique', zone: 'Norte', lat: -20.2141, lon: -70.1524, temp: 22, desc: 'Soleado', code: 1 },
+            { name: 'Antofagasta', zone: 'Norte', lat: -23.6509, lon: -70.3975, temp: 21, desc: 'Nubes parciales', code: 2 },
+            { name: 'Copiapó', zone: 'Norte', lat: -27.3668, lon: -70.3323, temp: 26, desc: 'Despejado', code: 0 },
+            { name: 'La Serena', zone: 'Norte', lat: -29.9027, lon: -71.2519, temp: 19, desc: 'Brisa costera', code: 2 },
+            { name: 'Valparaíso', zone: 'Centro', lat: -33.0472, lon: -71.6127, temp: 18, desc: 'Parcial', code: 2 },
+            { name: 'Santiago', zone: 'Centro', lat: -33.4489, lon: -70.6693, temp: 28, desc: 'Soleado', code: 0 },
+            { name: 'Rancagua', zone: 'Centro', lat: -34.1708, lon: -70.7444, temp: 27, desc: 'Despejado', code: 0 },
+            { name: 'Talca', zone: 'Centro', lat: -35.4264, lon: -71.6554, temp: 29, desc: 'Caluroso', code: 1 },
+            { name: 'Concepción', zone: 'Sur', lat: -36.8201, lon: -73.0444, temp: 20, desc: 'Brisa suave', code: 2 },
+            { name: 'Temuco', zone: 'Sur', lat: -38.7359, lon: -72.5904, temp: 22, desc: 'Parcial', code: 2 },
+            { name: 'Valdivia', zone: 'Sur', lat: -39.8196, lon: -73.2452, temp: 19, desc: 'Nubes ligeras', code: 3 },
+            { name: 'Puerto Montt', zone: 'Sur', lat: -41.4693, lon: -72.9424, temp: 16, desc: 'Chubascos leves', code: 61 },
+            { name: 'Punta Arenas', zone: 'Austral', lat: -53.1638, lon: -70.9171, temp: 11, desc: 'Viento fresco', code: 3 }
         ];
 
-        let currentZone = 'Todas';
+        let activeZone = 'Todas';
 
         function mapWeatherCode(code) {
-            if (code === 0) return { condition: 'Despejado', icon: 'sun', desc: 'Cielo limpio' };
-            if ([1, 2].includes(code)) return { condition: 'Parcial', icon: 'cloud-sun', desc: 'Nubes suaves' };
-            if (code === 3) return { condition: 'Nublado', icon: 'cloud', desc: 'Cielo cubierto' };
-            if ([45, 48].includes(code)) return { condition: 'Neblina', icon: 'cloud-fog', desc: 'Baja visibilidad' };
-            if ([51, 53, 55, 61, 63, 80].includes(code)) return { condition: 'Lluvia leve', icon: 'cloud-rain', desc: 'Precipitaciones' };
-            if ([65, 81, 82, 95].includes(code)) return { condition: 'Lluvia fuerte', icon: 'cloud-lightning', desc: 'Actividad intensa' };
-            return { condition: 'Variable', icon: 'wind', desc: 'Condición local' };
+            if (code === 0) return { label: 'Despejado', icon: 'sun' };
+            if (code <= 2) return { label: 'Parcial', icon: 'cloud-sun' };
+            if (code === 3) return { label: 'Nublado', icon: 'cloud' };
+            if (code >= 51) return { label: 'Lluvia', icon: 'cloud-rain' };
+            return { label: 'Variable', icon: 'wind' };
         }
 
-        async function loadWeatherData() {
-            const icon = document.getElementById('weatherRefreshIcon');
-            if (icon) icon.classList.add('animate-spin');
-
-            try {
-                const lats = chileCities.map(c => c.lat).join(',');
-                const lons = chileCities.map(c => c.lon).join(',');
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code,wind_speed_10m&timezone=America%2FSantiago`;
-                const res = await fetch(url);
-                if (!res.ok) throw new Error('Weather API error');
-                const data = await res.json();
-
-                if (Array.isArray(data)) {
-                    data.forEach((item, idx) => {
-                        if (item.current && chileCities[idx]) {
-                            chileCities[idx].temp = Math.round(item.current.temperature_2m);
-                            chileCities[idx].wind = `${Math.round(item.current.wind_speed_10m)} km/h`;
-                            const mapped = mapWeatherCode(item.current.weather_code);
-                            chileCities[idx].condition = mapped.condition;
-                            chileCities[idx].icon = mapped.icon;
-                            chileCities[idx].desc = mapped.desc;
-                        }
-                    });
-                }
-                renderWeather();
-                showToast('Clima actualizado', 'Datos meteorológicos de Chile sincronizados.', 'sun');
-            } catch (err) {
-                renderWeather();
-            } finally {
-                if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 500);
-            }
-        }
-
-        function filterWeather(zone) {
-            currentZone = zone;
-            document.querySelectorAll('.zone-btn').forEach(btn => {
-                if (btn.dataset.zone === zone) {
-                    btn.className = 'zone-btn px-4 py-2 rounded-xl font-display font-semibold text-sm bg-turq text-white shadow-sm transition';
-                } else {
-                    btn.className = 'zone-btn px-4 py-2 rounded-xl font-display font-semibold text-sm hover:bg-turq/15 text-slate-700 transition';
-                }
+        function setZone(zone, btn) {
+            activeZone = zone;
+            document.querySelectorAll('.zone-btn').forEach(b => {
+                b.className = 'zone-btn px-3 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200';
             });
+            btn.className = 'zone-btn px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white';
             renderWeather();
         }
 
         function renderWeather() {
-            const q = (document.getElementById('citySearch').value || '').toLowerCase();
+            const q = (document.getElementById('weatherSearch').value || '').toLowerCase().trim();
+            const list = chileCities.filter(c => (activeZone === 'Todas' || c.zone === activeZone) && c.name.toLowerCase().includes(q));
             const grid = document.getElementById('weatherGrid');
-            const filtered = chileCities.filter(c => {
-                const matchZone = currentZone === 'Todas' || c.zone === currentZone;
-                const matchQuery = c.name.toLowerCase().includes(q);
-                return matchZone && matchQuery;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 magic-card rounded-2xl">No se encontró esa ciudad. Prueba otra búsqueda.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(c => `
-                <div class="magic-card rounded-3xl p-5 hover:-translate-y-1 transition duration-300 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between">
+            grid.innerHTML = list.map(c => {
+                const info = mapWeatherCode(c.code);
+                return `
+                    <div class="p-4 rounded-2xl bg-white border border-sky-100 shadow-sm flex items-center justify-between gap-3">
                         <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${c.zone}</span>
-                            <h3 class="font-display font-bold text-xl text-deep mt-1">${c.name}</h3>
+                            <p class="text-[11px] font-bold uppercase text-sky-600">${c.zone}</p>
+                            <h3 class="font-display font-bold text-lg text-slate-900">${c.name}</h3>
+                            <p class="text-xs text-slate-500">${c.desc || info.label}</p>
                         </div>
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${c.color} text-white flex items-center justify-center shadow-md">
-                            <i data-lucide="${c.icon}" class="w-6 h-6"></i>
+                        <div class="text-right">
+                            <span class="font-display font-bold text-2xl text-slate-900">${Math.round(c.temp)}°</span>
+                            <i data-lucide="${info.icon}" class="w-5 h-5 text-amber-500 ml-auto mt-1"></i>
                         </div>
                     </div>
-                    <div class="flex items-end justify-between pt-2 border-t border-slate-100">
-                        <div>
-                            <span class="font-display font-bold text-3xl text-deep">${c.temp}°C</span>
-                            <p class="text-xs font-semibold text-slate-600">${c.condition}</p>
-                        </div>
-                        <div class="text-right text-[11px] text-slate-500">
-                            <span class="flex items-center justify-end gap-1"><i data-lucide="wind" class="w-3 h-3"></i> ${c.wind}</span>
-                            <span>${c.desc}</span>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
             lucide.createIcons();
         }
 
-        // ==========================================
-        // 3. NOTICIAS MUSICALES
-        // ==========================================
-        const musicNews = [
+        async function loadWeatherData() {
+            try {
+                const lats = chileCities.map(c => c.lat).join(',');
+                const lons = chileCities.map(c => c.lon).join(',');
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,weather_code&timezone=America/Santiago`;
+                const res = await fetch(url);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data)) {
+                    data.forEach((item, idx) => {
+                        if (chileCities[idx] && item.current) {
+                            chileCities[idx].temp = item.current.temperature_2m;
+                            chileCities[idx].code = item.current.weather_code;
+                            chileCities[idx].desc = mapWeatherCode(item.current.weather_code).label;
+                        }
+                    });
+                    renderWeather();
+                }
+            } catch (_) {}
+        }
+
+        // Noticias de Chile y Música
+        const newsData = [
             {
-                id: 1,
-                category: 'Nacional',
-                date: '19 Dic 2026',
-                title: 'Nueva ola del indie-folk chileno conquista playlists de verano',
-                summary: 'Bandas emergentes de Valparaíso, Concepción y Santiago fusionan poesía acústica con sintetizadores cálidos.',
-                body: 'La escena independiente chilena vive un momento luminoso este fin de año. Agrupaciones nacidas en regiones han logrado posicionar sus sencillos en los primeros lugares de rotación radial gracias a letras cercanas y melodías luminosas.\n\nEn Radio Magia y Poesía conversamos con jóvenes productores que destacan el regreso de la grabación analógica y la importancia de las letras con identidad local.',
-                badgeColor: 'bg-coral/15 text-coral',
-                barColor: 'bg-gradient-to-r from-coral to-sunny'
-            },
-            {
-                id: 2,
-                category: 'Internacional',
-                date: '18 Dic 2026',
-                title: 'Los festivales mundiales anuncian carteles con fuerte presencia latina',
-                summary: 'Artistas de pop alternativo y cantautores en español liderarán los escenarios principales en 2027.',
-                body: 'Los principales encuentros musicales de Europa y América han revelado sus primeros adelantos para la temporada 2027, confirmando que la música en español atraviesa su etapa más diversa.\n\nDesde colaboraciones orquestales hasta propuestas electrónicas llenas de optimismo, el público internacional busca experiencias en vivo que mezclen energía y cercanía emocional.',
-                badgeColor: 'bg-violet/15 text-violet',
-                barColor: 'bg-gradient-to-r from-violet to-pinky'
-            },
-            {
-                id: 3,
-                category: 'Nacional',
-                date: '17 Dic 2026',
-                title: 'Homenaje sinfónico a la canción poética chilena llena el teatro',
-                summary: 'Una noche mágica reunió a orquesta juvenil y voces contemporáneas recordando clásicos inolvidables.',
-                body: 'Con localidades agotadas y una ovación de pie de más de cinco minutos, el concierto homenaje demostró que la poesía hecha canción sigue uniendo generaciones.\n\nArreglos de cuerdas y vientos renovaron piezas fundamentales de nuestro cancionero, emocionando a familias completas que corearon cada verso.',
-                badgeColor: 'bg-coral/15 text-coral',
-                barColor: 'bg-gradient-to-r from-turq to-coral'
-            },
-            {
-                id: 4,
-                category: 'Internacional',
-                date: '16 Dic 2026',
-                title: 'El auge del vinilo de colores impulsa el coleccionismo musical',
-                summary: 'Ediciones limitadas en tonos pastel y neón revitalizan las disquerías independientes del mundo.',
-                body: 'Cada vez más oyentes eligen desconectarse del ritmo acelerado para escuchar un álbum completo en vinilo. Las nuevas prensadas artísticas convierten cada disco en una pieza visual única.\n\nLas tiendas reportan un crecimiento especial en público joven que valora el arte de portada, el cuadernillo con letras y el ritual de poner la aguja.',
-                badgeColor: 'bg-violet/15 text-violet',
-                barColor: 'bg-gradient-to-r from-pinky to-turq'
-            },
-            {
-                id: 5,
-                category: 'Nacional',
-                date: '15 Dic 2026',
-                title: 'Músicos de Rancagua y el Valle lanzan ciclo de tardes acústicas',
-                summary: 'Plazas y centros culturales recibirán conciertos gratuitos al atardecer durante todo el verano.',
-                body: 'Una iniciativa colaborativa reunirá a cantautores, poetas y dúos acústicos para llenar de música en vivo los espacios abiertos de la Región de O’Higgins.\n\nEl objetivo es acercar la cultura a los barrios y ofrecer una vitrina cálida para los talentos locales.',
-                badgeColor: 'bg-coral/15 text-coral',
-                barColor: 'bg-gradient-to-r from-sunny to-coral'
-            },
-            {
-                id: 6,
-                category: 'Internacional',
-                date: '14 Dic 2026',
-                title: 'La inteligencia creativa en los estudios caseros: menos equipos, más alma',
-                summary: 'Productores coinciden en que una buena canción sigue naciendo de una melodía honesta.',
-                body: 'Aunque las herramientas digitales actuales permiten grabar desde cualquier lugar con gran calidad, los grandes ingenieros recuerdan que la magia ocurre cuando hay emoción en la interpretación.\n\nEn Radio Magia y Poesía celebramos esa cercanía invitando a nuestros oyentes a compartir su voz en nuestro muro especial de saludos navideños.',
-                badgeColor: 'bg-violet/15 text-violet',
-                barColor: 'bg-gradient-to-r from-violet to-turq'
-            },
-            {
-                id: 7,
                 category: 'Chile',
-                date: '19 Dic 2026',
-                title: 'Chile da la bienvenida a las celebraciones navideñas con ferias y conciertos gratuitos',
-                summary: 'De Arica a Punta Arenas, plazas y parques se llenan de luces, villancicos y emprendedores locales.',
-                body: 'A pocos días de Nochebuena, decenas de municipios a lo largo de Chile han inaugurado sus tradicionales ferias navideñas con música en vivo, artesanía regional y actividades familiares.\n\nLas autoridades invitan a disfrutar en comunidad, apoyar el comercio local y trasladarse con precaución durante este fin de semana festivo.',
-                badgeColor: 'bg-emerald-100 text-emerald-700',
-                barColor: 'bg-gradient-to-r from-emerald-500 to-teal-400'
+                title: 'Plazas y parques de Chile se preparan para las celebraciones navideñas',
+                excerpt: 'Municipios de norte a sur encendieron sus árboles y ferias artesanales con actividades gratuitas.',
+                body: 'De Arica a Magallanes, las plazas de armas y parques urbanos abrieron sus circuitos navideños con villancicos, emprendedores locales y horarios extendidos para las familias.'
             },
             {
-                id: 8,
                 category: 'Chile',
-                date: '18 Dic 2026',
-                title: 'Comienza la temporada de verano con alta proyección turística en regiones',
-                summary: 'Playas del norte, valles centrales y lagos del sur preparan panoramas culturales para las familias.',
-                body: 'El sector turístico chileno anticipa un verano muy activo con reservas en alza en la Región de Coquimbo, Valparaíso, O’Higgins y la zona de los lagos.\n\nAdemás de los paisajes naturales, los destinos apuestan por festivales gastronómicos, rutas del vino y espectáculos al aire libre para toda la familia.',
-                badgeColor: 'bg-emerald-100 text-emerald-700',
-                barColor: 'bg-gradient-to-r from-sky-400 to-emerald-500'
+                title: 'Temporada estival impulsa rutas accesibles en reservas nacionales',
+                excerpt: 'Conaf reforzó senderos señalizados y puntos de hidratación en parques de la zona central y sur.',
+                body: 'Las autoridades destacaron nuevas pasarelas y miradores inclusivos para disfrutar de la naturaleza chilena con seguridad durante el verano.'
             },
             {
-                id: 9,
-                category: 'Chile',
-                date: '17 Dic 2026',
-                title: 'Parques nacionales y reservas de Chile amplían rutas accesibles y miradores',
-                summary: 'Nuevos senderos inclusivos permiten que más personas disfruten del patrimonio natural del país.',
-                body: 'Un nuevo plan de infraestructura en áreas protegidas de Chile suma pasarelas universales, señalética educativa y zonas de descanso desde el altiplano hasta la Patagonia.\n\nEl objetivo es fomentar el cuidado del medioambiente y acercar la belleza natural de nuestro país a visitantes de todas las edades.',
-                badgeColor: 'bg-emerald-100 text-emerald-700',
-                barColor: 'bg-gradient-to-r from-amber-400 to-emerald-500'
+                category: 'Nacional',
+                title: 'Nuevos ciclos de cantautores chilenos suman fechas en teatros regionales',
+                excerpt: 'Artistas independientes de Valparaíso, Concepción y Valdivia protagonizan encuentros acústicos.',
+                body: 'La escena musical chilena sigue descentralizando sus escenarios con residencias íntimas donde la poesía y la guitarra acústica son protagonistas.'
+            },
+            {
+                category: 'Internacional',
+                title: 'Clásicos del pop latino y baladas celebran ediciones remasterizadas',
+                excerpt: 'Catálogos históricos regresan a las plataformas con mezclas restauradas y notas de archivo.',
+                body: 'Productores y archivos musicales presentaron versiones limpias de discos emblemáticos que siguen acompañando a distintas generaciones.'
             }
         ];
 
-        let currentNewsFilter = 'Todas';
+        let activeNewsCategory = 'Todas';
 
-        function filterNews(cat) {
-            currentNewsFilter = cat;
-            document.querySelectorAll('.news-tab').forEach(btn => {
-                if (btn.dataset.news === cat) {
-                    btn.className = 'news-tab px-4 py-2 rounded-xl font-display font-semibold text-sm bg-violet text-white transition';
-                } else {
-                    btn.className = 'news-tab px-4 py-2 rounded-xl font-display font-semibold text-sm text-slate-600 hover:bg-violet/10 transition';
-                }
+        function setNewsCategory(cat, btn) {
+            activeNewsCategory = cat;
+            document.querySelectorAll('.news-tab').forEach(b => {
+                b.className = 'news-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200';
             });
+            btn.className = 'news-tab px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white';
             renderNews();
         }
 
         function renderNews() {
-            const grid = document.getElementById('newsGrid');
-            const list = currentNewsFilter === 'Todas'
-                ? musicNews
-                : musicNews.filter(n => n.category === currentNewsFilter);
-
-            grid.innerHTML = list.map(n => `
-                <article class="magic-card rounded-3xl overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition duration-300">
-                    <div>
-                        <div class="h-2.5 ${n.barColor}"></div>
-                        <div class="p-6 space-y-3">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="font-bold uppercase px-2.5 py-1 rounded-full ${n.badgeColor}">${n.category}</span>
-                                <span class="text-slate-500">${n.date}</span>
-                            </div>
-                            <h3 class="font-display font-bold text-xl text-deep leading-snug">${n.title}</h3>
-                            <p class="text-sm text-slate-600">${n.summary}</p>
-                        </div>
+            const items = activeNewsCategory === 'Todas' ? newsData : newsData.filter(n => n.category === activeNewsCategory);
+            document.getElementById('newsGrid').innerHTML = items.map((n, i) => `
+                <article class="p-5 rounded-2xl bg-white border border-rose-100 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">${n.category}</span>
+                        <h3 class="font-display font-bold text-lg text-slate-900">${n.title}</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">${n.excerpt}</p>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <button onclick="openNewsModal(${n.id})" class="text-sm font-display font-bold text-violet hover:text-coral flex items-center gap-1.5 transition">
-                            Leer nota completa <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                        </button>
-                    </div>
+                    <button onclick="openNewsModal(${newsData.indexOf(n)})" class="text-xs font-bold text-rose-600 hover:underline self-start">Leer nota completa →</button>
                 </article>
             `).join('');
-            lucide.createIcons();
         }
 
-        function openNewsModal(id) {
-            const n = musicNews.find(item => item.id === id);
+        function openNewsModal(index) {
+            const n = newsData[index];
             if (!n) return;
-            document.getElementById('modalBadge').textContent = n.category;
-            document.getElementById('modalBadge').className = `text-xs font-bold uppercase px-3 py-1 rounded-full ${n.badgeColor}`;
-            document.getElementById('modalDate').textContent = n.date;
-            document.getElementById('modalTitle').textContent = n.title;
-            document.getElementById('modalColorBar').className = `h-2 w-24 rounded-full ${n.barColor}`;
-            document.getElementById('modalBody').textContent = n.body;
+            document.getElementById('modalNewsCategory').textContent = n.category;
+            document.getElementById('modalNewsTitle').textContent = n.title;
+            document.getElementById('modalNewsBody').textContent = n.body;
             const modal = document.getElementById('newsModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -889,114 +557,198 @@
             modal.classList.remove('flex');
         }
 
-        // ==========================================
-        // 4. HORÓSCOPO DIARIO
-        // ==========================================
+        // Horóscopo
         const zodiacSigns = [
-            { id: 'aries', name: 'Aries', symbol: '♈', dates: '21 mar - 19 abr', color: 'from-coral to-orange-400', love: 'Una conversación sincera abrirá una puerta muy linda en el amor.', health: 'Tu energía está en alto; aprovecha de caminar al aire libre.', money: 'Buen momento para ordenar ideas antes de hacer un gasto grande.', lucky: '07', song: '“Vivir la Vida” – Marc Anthony' },
-            { id: 'tauro', name: 'Tauro', symbol: '♉', dates: '20 abr - 20 may', color: 'from-emerald-400 to-turq', love: 'La ternura y los pequeños detalles fortalecerán tus vínculos.', health: 'Descansa lo suficiente y regálate un té o café en calma.', money: 'Estabilidad positiva; llega una pequeña alegría económica.', lucky: '14', song: '“Color Esperanza” – Diego Torres' },
-            { id: 'geminis', name: 'Géminis', symbol: '♊', dates: '21 may - 20 jun', color: 'from-sunny to-amber-400', love: 'Tu carisma brillará; un mensaje inesperado te hará sonreír.', health: 'Ideal para despejar la mente escuchando música alegre.', money: 'Tu creatividad te ayudará a resolver un asunto pendiente.', lucky: '23', song: '“Magia” – Gustavo Cerati' },
-            { id: 'cancer', name: 'Cáncer', symbol: '♋', dates: '21 jun - 22 jul', color: 'from-sky-400 to-indigo-400', love: 'Rodéate de quienes te hacen sentir en casa y valorado.', health: 'Escucha a tu intuición y date espacio para recargar pilas.', money: 'Prudencia hoy, excelentes resultados a fin de mes.', lucky: '04', song: '“Gracias a la Vida” – Violeta Parra' },
-            { id: 'leo', name: 'Leo', symbol: '♌', dates: '23 jul - 22 ago', color: 'from-orange-400 to-pinky', love: 'Tu luz natural atrae miradas; vive el presente con alegría.', health: 'Canaliza tu entusiasmo en algo que te apasione.', money: 'Se reconoce tu esfuerzo; mantén la constancia.', lucky: '19', song: '“Brillas” – León Larregui' },
-            { id: 'virgo', name: 'Virgo', symbol: '♍', dates: '23 ago - 22 sep', color: 'from-turq to-emerald-500', love: 'Soltar un poco el control te permitirá disfrutar más en pareja o amistad.', health: 'Hidrátate bien y estira el cuerpo durante la tarde.', money: 'Día excelente para planificar tus metas de 2027.', lucky: '11', song: '“Eres” – Café Tacvba' },
-            { id: 'libra', name: 'Libra', symbol: '♎', dates: '23 sep - 22 oct', color: 'from-pinky to-violet', love: 'La armonía vuelve a tus relaciones; ideal para reconciliaciones.', health: 'Busca equilibrio entre tus deberes y tu tiempo libre.', money: 'Una buena noticia o invitación alegra tu jornada.', lucky: '08', song: '“Limón y Sal” – Julieta Venegas' },
-            { id: 'escorpio', name: 'Escorpio', symbol: '♏', dates: '23 oct - 21 nov', color: 'from-violet to-purple-700', love: 'Pasión y autenticidad; expresa lo que sientes sin rodeos.', health: 'Renueva tus energías soltando preocupaciones pasadas.', money: 'Tu intuición financiera está muy aguda hoy.', lucky: '27', song: '“Poesía” – Los Tres' },
-            { id: 'sagitario', name: 'Sagitario', symbol: '♐', dates: '22 nov - 21 dic', color: 'from-amber-400 to-violet', love: 'El humor y la aventura serán tus mejores aliados románticos.', health: '¡Feliz temporada! Tu ánimo optimista contagia a todos.', money: 'Oportunidad creativa que podría dar frutos muy pronto.', lucky: '03', song: '“Andar Conmigo” – Julieta Venegas' },
-            { id: 'capricornio', name: 'Capricornio', symbol: '♑', dates: '22 dic - 19 ene', color: 'from-indigo-500 to-slate-600', love: 'Demuestra tu cariño con tiempo de calidad.', health: 'Permítete pausas reales; no todo tiene que ser perfecto hoy.', money: 'Tu disciplina sigue construyendo bases muy sólidas.', lucky: '16', song: '“Hasta la Raíz” – Natalia Lafourcade' },
-            { id: 'acuario', name: 'Acuario', symbol: '♒', dates: '20 ene - 18 feb', color: 'from-cyan-400 to-violet', love: 'Conexiones sorprendentes con personas que comparten tus ideales.', health: 'Excelente día para socializar y reír mucho.', money: 'Una idea original merece ser anotada hoy.', lucky: '29', song: '“Universos Paralelos” – Jorge Drexler' },
-            { id: 'piscis', name: 'Piscis', symbol: '♓', dates: '19 feb - 20 mar', color: 'from-pink-400 to-turq', love: 'Romanticismo a flor de piel; la música acompañará tu corazón.', health: 'Duerme bien y alimenta tu inspiración artística.', money: 'Confía en tu talento; vendrán recompensas merecidas.', lucky: '12', song: '“Ojalá” – Silvio Rodríguez' }
+            { sign: 'Aries', symbol: '♈', tip: 'Impulso creativo y reencuentros.' },
+            { sign: 'Tauro', symbol: '♉', tip: 'Calma en el hogar y buena mesa.' },
+            { sign: 'Géminis', symbol: '♊', tip: 'Mensajes que abren puertas.' },
+            { sign: 'Cáncer', symbol: '♋', tip: 'Emoción sincera y afecto.' },
+            { sign: 'Leo', symbol: '♌', tip: 'Brillo propio en reuniones.' },
+            { sign: 'Virgo', symbol: '♍', tip: 'Orden simple y claridad.' },
+            { sign: 'Libra', symbol: '♎', tip: 'Armonía y música suave.' },
+            { sign: 'Escorpio', symbol: '♏', tip: 'Intuición aguda para decidir.' },
+            { sign: 'Sagitario', symbol: '♐', tip: 'Ganas de viajar y celebrar.' },
+            { sign: 'Capricornio', symbol: '♑', tip: 'Metas firmes para cerrar el año.' },
+            { sign: 'Acuario', symbol: '♒', tip: 'Ideas frescas y comunidad.' },
+            { sign: 'Piscis', symbol: '♓', tip: 'Poesía, sueños y gratitud.' }
         ];
 
-        let selectedSignId = 'aries';
-
         function renderZodiac() {
-            const grid = document.getElementById('zodiacGrid');
-            grid.innerHTML = zodiacSigns.map(s => {
-                const active = s.id === selectedSignId;
-                return `
-                    <button onclick="selectSign('${s.id}')" class="p-3.5 rounded-2xl border-2 transition text-center flex flex-col items-center gap-1 ${active ? 'border-pinky bg-white shadow-lg scale-[1.03]' : 'border-white bg-white/75 hover:bg-white hover:border-violet/30'}">
-                        <span class="w-10 h-10 rounded-xl bg-gradient-to-br ${s.color} text-white text-xl flex items-center justify-center shadow-sm">${s.symbol}</span>
-                        <span class="font-display font-bold text-sm text-deep">${s.name}</span>
-                        <span class="text-[10px] text-slate-500">${s.dates}</span>
-                    </button>
-                `;
-            }).join('');
-
-            const sign = zodiacSigns.find(s => s.id === selectedSignId);
-            document.getElementById('zodiacDetail').innerHTML = `
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                    <div class="md:col-span-4 text-center md:text-left flex flex-col md:flex-row items-center gap-4">
-                        <div class="w-20 h-20 rounded-3xl bg-gradient-to-br ${sign.color} text-white text-4xl flex items-center justify-center shadow-xl shrink-0">
-                            ${sign.symbol}
-                        </div>
-                        <div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-pinky">Predicción de hoy</span>
-                            <h3 class="font-display font-bold text-3xl text-deep">${sign.name}</h3>
-                            <p class="text-xs text-slate-500">${sign.dates}</p>
-                        </div>
+            document.getElementById('zodiacGrid').innerHTML = zodiacSigns.map(z => `
+                <div class="p-4 rounded-2xl bg-white border border-purple-100 shadow-sm space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-slate-900">${z.sign}</span>
+                        <span class="text-lg text-purple-600">${z.symbol}</span>
                     </div>
-                    <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="bg-pinky/10 p-4 rounded-2xl">
-                            <span class="font-display font-bold text-xs text-pink-700 flex items-center gap-1 mb-1"><i data-lucide="heart" class="w-3.5 h-3.5"></i> Amor</span>
-                            <p class="text-xs text-slate-700 leading-relaxed">${sign.love}</p>
-                        </div>
-                        <div class="bg-turq/15 p-4 rounded-2xl">
-                            <span class="font-display font-bold text-xs text-teal-800 flex items-center gap-1 mb-1"><i data-lucide="activity" class="w-3.5 h-3.5"></i> Salud</span>
-                            <p class="text-xs text-slate-700 leading-relaxed">${sign.health}</p>
-                        </div>
-                        <div class="bg-sunny/25 p-4 rounded-2xl">
-                            <span class="font-display font-bold text-xs text-amber-900 flex items-center gap-1 mb-1"><i data-lucide="coins" class="w-3.5 h-3.5"></i> Dinero</span>
-                            <p class="text-xs text-slate-700 leading-relaxed">${sign.money}</p>
-                        </div>
-                    </div>
+                    <p class="text-xs text-slate-600">${z.tip}</p>
                 </div>
-                <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-sm">
-                    <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 rounded-full bg-violet/15 text-violet font-display font-bold text-xs">Número de la suerte: ${sign.lucky}</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-slate-700">
-                        <i data-lucide="music-2" class="w-4 h-4 text-coral"></i>
-                        <span class="text-xs sm:text-sm"><strong>Canción del día:</strong> ${sign.song}</span>
-                    </div>
-                </div>
-            `;
-            lucide.createIcons();
+            `).join('');
         }
 
-        function selectSign(id) {
-            selectedSignId = id;
-            renderZodiac();
-        }
-
-        // ==========================================
-        // 5. ESTUDIO DE AUDIO (Web Audio API + MediaRecorder)
-        // ==========================================
-        // 5. SALUDOS DE NAVIDAD (Subir, Grabar y Muro)
-        // ==========================================
+        // Saludos de Navidad (inicia vacío)
         const christmasGreetings = [];
-
-        let pendingAudioUrl = null;
+        let pendingAudioBlob = null;
+        let pendingAudioUrl = '';
         let pendingAudioName = '';
         let pendingAudioType = '';
-        let pendingAudioBlob = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+        let isRecording = false;
 
-        // ==========================================
-        // CONFIGURACIÓN DE SUPABASE (Almacenamiento en la nube)
-        // Reemplaza estos valores con los de tu proyecto en https://supabase.com
-        // ==========================================
-        const SUPABASE_URL = 'https://vqnrmbxcymtfvqipxgud.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_4A7geNKgYAl6F23rdgo2AQ_kKJCH8Mx';
-        const SUPABASE_BUCKET = 'saludos-navidad';
-        const SUPABASE_TABLE = 'saludos_navidad';
+        function sanitizeStorageKey(fileName) {
+            return (fileName || 'audio.mp3')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9._-]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        }
 
-        const isSupabaseConfigured =
-            SUPABASE_URL.startsWith('http') &&
-            !SUPABASE_URL.includes('PEGA_AQUI') &&
-            !SUPABASE_ANON_KEY.includes('PEGA_AQUI');
+        function buildCleanDownloadName(name, fileName) {
+            const safePerson = sanitizeStorageKey(name || 'oyente') || 'oyente';
+            const extMatch = (fileName || '').match(/\.(mp3|wav|m4a|ogg|webm|aac)$/i);
+            const ext = extMatch ? extMatch[1].toLowerCase() : 'mp3';
+            return `saludo-navidad-${safePerson}.${ext}`;
+        }
 
-        const supabaseClient = isSupabaseConfigured && window.supabase
-            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-            : null;
+        function setSupabaseStatus(text, tone = 'info') {
+            const banner = document.getElementById('supabaseStatusBanner');
+            const label = document.getElementById('supabaseStatusText');
+            if (!banner || !label) return;
+            label.textContent = text;
+            banner.className = 'relative z-10 rounded-2xl px-4 py-3 text-xs font-medium border flex flex-col sm:flex-row sm:items-center justify-between gap-2 ' + (
+                tone === 'ok'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                    : tone === 'error'
+                        ? 'bg-red-50 border-red-200 text-red-900'
+                        : 'bg-amber-50 border-amber-200 text-amber-900'
+            );
+        }
+
+        async function testSupabaseConnection() {
+            if (!supabaseClient) {
+                setSupabaseStatus('Supabase no está inicializado. Revisa la URL y la API key.', 'error');
+                return;
+            }
+            setSupabaseStatus('Probando tabla saludos_navidad y bucket saludos-navidad...', 'info');
+            try {
+                const { error: dbErr } = await supabaseClient
+                    .from(SUPABASE_TABLE)
+                    .select('id')
+                    .limit(1);
+                if (dbErr) {
+                    const msg = formatSupabaseError(dbErr);
+                    const hint = msg.toLowerCase().includes('schema cache') || msg.toLowerCase().includes('does not exist')
+                        ? ' Revisa que la tabla saludos_navidad exista en el esquema public.'
+                        : msg.toLowerCase().includes('permission') || msg.toLowerCase().includes('row-level security')
+                            ? ' Activa la policy SELECT pública en RLS para saludos_navidad.'
+                            : '';
+                    setSupabaseStatus(`Error en tabla "${SUPABASE_TABLE}": ${msg}.${hint}`, 'error');
+                    showToast('Error en tabla', msg + hint, 'alert-circle');
+                    return;
+                }
+
+                const { error: stErr } = await supabaseClient.storage
+                    .from(SUPABASE_BUCKET)
+                    .list('', { limit: 1 });
+                if (stErr) {
+                    const msg = formatSupabaseError(stErr);
+                    setSupabaseStatus(`Tabla OK, pero error en Storage "${SUPABASE_BUCKET}": ${msg}`, 'error');
+                    showToast('Error en Storage', msg, 'alert-circle');
+                    return;
+                }
+
+                setSupabaseStatus('Supabase conectado: tabla y bucket accesibles.', 'ok');
+                showToast('Conexión OK', 'Supabase está listo para guardar saludos.', 'check-circle-2');
+            } catch (err) {
+                const msg = formatSupabaseError(err, 'No se pudo conectar a Supabase.');
+                setSupabaseStatus(`Fallo de red/CORS con Supabase: ${msg}`, 'error');
+                showToast('Error de red', msg, 'alert-circle');
+            }
+        }
+        async function insertGreetingViaRest(payload) {
+            const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`;
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'apikey': SUPABASE_ANON_KEY,
+                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                    'Content-Type': 'application/json',
+                    'Prefer': 'return=representation'
+                },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                const errText = await res.text().catch(() => '');
+                throw new Error(`REST ${res.status}: ${errText || 'Error al insertar en saludos_navidad'}`);
+            }
+            const rows = await res.json();
+            return Array.isArray(rows) ? rows[0] : rows;
+        }
+
+        async function uploadAudioToSupabase(blob, fileName) {
+            const safeName = sanitizeStorageKey(fileName);
+            const storagePath = `navidad/${Date.now()}-${safeName}`;
+            const contentType = blob.type || 'audio/mpeg';
+
+            if (supabaseClient) {
+                const { error } = await supabaseClient.storage
+                    .from(SUPABASE_BUCKET)
+                    .upload(storagePath, blob, { contentType, upsert: false });
+                if (error) {
+                    throw new Error(`Storage (${SUPABASE_BUCKET}): ${formatSupabaseError(error)}`);
+                }
+            } else {
+                const uploadUrl = `${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${storagePath}`;
+                const res = await fetch(uploadUrl, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': SUPABASE_ANON_KEY,
+                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                        'Content-Type': contentType
+                    },
+                    body: blob
+                });
+                if (!res.ok) {
+                    const errText = await res.text().catch(() => '');
+                    throw new Error(`Storage REST ${res.status}: ${errText || 'Error al subir audio'}`);
+                }
+            }
+
+            const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${storagePath}`;
+            return { publicUrl, safeName };
+        }
+
+        function saveLocalGreetingsBackup() {
+            try {
+                const serializable = christmasGreetings
+                    .filter(g => g.isCloud && g.audioUrl)
+                    .map(g => ({
+                        id: g.id,
+                        name: g.name,
+                        city: g.city,
+                        to: g.to,
+                        message: g.message,
+                        date: g.date,
+                        audioUrl: g.audioUrl,
+                        fileName: g.fileName,
+                        type: g.type,
+                        accent: g.accent
+                    }));
+                localStorage.setItem(LOCAL_GREETINGS_KEY, JSON.stringify(serializable));
+            } catch (_) {}
+        }
+
+        function loadLocalGreetingsBackup() {
+            try {
+                const raw = localStorage.getItem(LOCAL_GREETINGS_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed.map(g => ({ ...g, isUser: true, isCloud: true })) : [];
+            } catch (_) {
+                return [];
+            }
+        }
 
         async function loadGreetingsFromSupabase() {
             if (!supabaseClient) return;
@@ -1007,7 +759,8 @@
                     .order('created_at', { ascending: false });
 
                 if (error) throw error;
-                if (Array.isArray(data) && data.length > 0) {
+
+                if (Array.isArray(data)) {
                     const cloudGreetings = data.map(row => ({
                         id: row.id,
                         name: row.name,
@@ -1023,169 +776,142 @@
                         accent: row.accent || 'from-red-500 to-amber-500'
                     }));
                     christmasGreetings.splice(0, christmasGreetings.length, ...cloudGreetings);
+                    saveLocalGreetingsBackup();
                     renderGreetings();
+                    setSupabaseStatus(`Conectado a Supabase (${cloudGreetings.length} saludos en la nube).`, 'ok');
                 }
             } catch (err) {
                 console.warn('Error cargando saludos desde Supabase:', err);
-                showToast('Aviso Supabase', 'No se pudieron cargar los saludos de la nube. Revisa tus tablas y permisos.', 'alert-circle');
+                const detail = err?.message || 'Revisa RLS o el nombre de la tabla saludos_navidad.';
+                setSupabaseStatus(`Error leyendo Supabase: ${detail}`, 'error');
+                showToast('Aviso Supabase', `Lectura falló: ${detail}`, 'alert-circle');
             }
         }
 
-        // Helper para construir un nombre de archivo limpio y descriptivo
-        function buildCleanDownloadName(personName, originalFileName) {
-            const slug = (personName || 'oyente')
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-+|-+$/g, '') || 'oyente';
-            const match = (originalFileName || '').match(/\.([a-z0-9]+)$/i);
-            const ext = match ? match[1].toLowerCase() : 'wav';
-            return `saludo-navidad-${slug}.${ext}`;
-        }
-
-        // Descarga real del archivo de audio usando su Blob URL
-        function downloadGreeting(id) {
-            const g = christmasGreetings.find(item => item.id === id);
-            if (!g || !g.audioUrl) {
-                showToast('No disponible', 'Este saludo aún no tiene un audio listo para descargar.', 'alert-circle');
-                return;
-            }
-            const fileName = g.fileName || buildCleanDownloadName(g.name, pendingAudioName || 'audio.wav');
-            const link = document.createElement('a');
-            link.href = g.audioUrl;
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('Descargando audio', `Se inició la descarga de ${fileName}.`, 'download');
-        }
-
-        // Synthesize a cheerful short Christmas chime/bell audio blob for demo cards
-        function createDemoChimeBlob(pitchShift = 1) {
-            try {
-                const sampleRate = 22050;
-                const notes = [523.25, 659.25, 783.99, 1046.5].map(f => f * pitchShift);
-                const duration = 2.0;
-                const totalSamples = Math.floor(sampleRate * duration);
-                const buffer = new ArrayBuffer(44 + totalSamples * 2);
-                const view = new DataView(buffer);
-                const writeStr = (offset, str) => {
-                    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-                };
-                writeStr(0, 'RIFF');
-                view.setUint32(4, 36 + totalSamples * 2, true);
-                writeStr(8, 'WAVE');
-                writeStr(12, 'fmt ');
-                view.setUint32(16, 16, true);
-                view.setUint16(20, 1, true);
-                view.setUint16(22, 1, true);
-                view.setUint32(24, sampleRate, true);
-                view.setUint32(28, sampleRate * 2, true);
-                view.setUint16(32, 2, true);
-                view.setUint16(34, 16, true);
-                writeStr(36, 'data');
-                view.setUint32(40, totalSamples * 2, true);
-
-                for (let i = 0; i < totalSamples; i++) {
-                    const t = i / sampleRate;
-                    const noteIdx = Math.min(notes.length - 1, Math.floor(t / 0.45));
-                    const localT = t - noteIdx * 0.45;
-                    const env = Math.exp(-localT * 4.2);
-                    const sample = Math.sin(2 * Math.PI * notes[noteIdx] * t) * 0.35 * env;
-                    view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 0x7FFF, true);
-                }
-                return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
-            } catch (e) {
-                return '';
-            }
-        }
-
-        function initDemoGreetingsAudio() {
-            // Muro limpio sin saludos de ejemplo precargados
-        }
-
-        function handleGreetingFileSelect(event) {
-            const file = event.target.files && event.target.files[0];
+        function handleAudioFileChange(event) {
+            const file = event.target.files?.[0];
             if (!file) return;
+            clearPendingAudio(false);
             pendingAudioBlob = file;
-            pendingAudioUrl = URL.createObjectURL(file);
             pendingAudioName = file.name;
-            pendingAudioType = 'Audio subido';
+            pendingAudioType = 'Archivo';
+            pendingAudioUrl = URL.createObjectURL(file);
             showPendingAudioPreview();
-            event.target.value = '';
         }
 
         function showPendingAudioPreview() {
-            document.getElementById('selectedFileLabel').textContent = pendingAudioName;
-            document.getElementById('pendingAudioName').textContent = `${pendingAudioType}: ${pendingAudioName}`;
-            document.getElementById('pendingAudioPreview').src = pendingAudioUrl;
-            document.getElementById('pendingAudioBox').classList.remove('hidden');
+            const wrap = document.getElementById('pendingAudioPreview');
+            const player = document.getElementById('pendingAudioPlayer');
+            const label = document.getElementById('pendingAudioName');
+            label.textContent = pendingAudioName || 'saludo.webm';
+            player.src = pendingAudioUrl;
+            wrap.classList.remove('hidden');
         }
 
-        function clearPendingAudio() {
+        function clearPendingAudio(resetInput = true) {
+            if (pendingAudioUrl && pendingAudioUrl.startsWith('blob:')) {
+                URL.revokeObjectURL(pendingAudioUrl);
+            }
             pendingAudioBlob = null;
-            pendingAudioUrl = null;
+            pendingAudioUrl = '';
             pendingAudioName = '';
             pendingAudioType = '';
-            document.getElementById('pendingAudioPreview').removeAttribute('src');
-            document.getElementById('pendingAudioBox').classList.add('hidden');
-            document.getElementById('selectedFileLabel').textContent = 'Subir audio (.mp3, .wav, .m4a, .ogg)';
+            document.getElementById('pendingAudioPreview').classList.add('hidden');
+            document.getElementById('pendingAudioPlayer').src = '';
+            if (resetInput) {
+                document.getElementById('greetingAudioFile').value = '';
+            }
+        }
+
+        async function toggleRecording() {
+            const btnText = document.getElementById('recordBtnText');
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    recordedChunks = [];
+                    mediaRecorder = new MediaRecorder(stream);
+                    mediaRecorder.ondataavailable = e => {
+                        if (e.data.size > 0) recordedChunks.push(e.data);
+                    };
+                    mediaRecorder.onstop = () => {
+                        const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                        clearPendingAudio();
+                        pendingAudioBlob = blob;
+                        pendingAudioName = `grabacion-${Date.now()}.webm`;
+                        pendingAudioType = 'Grabación';
+                        pendingAudioUrl = URL.createObjectURL(blob);
+                        showPendingAudioPreview();
+                        stream.getTracks().forEach(t => t.stop());
+                    };
+                    mediaRecorder.start();
+                    isRecording = true;
+                    btnText.textContent = 'Detener';
+                    showToast('Grabando', 'Habla cerca del micrófono para tu saludo.', 'mic');
+                } catch (_) {
+                    showToast('Micrófono no disponible', 'Permite el acceso al micrófono o sube un archivo.', 'alert-circle');
+                }
+            } else {
+                mediaRecorder?.stop();
+                isRecording = false;
+                btnText.textContent = 'Grabar voz';
+            }
         }
 
         async function submitGreeting(event) {
             event.preventDefault();
-            if (!pendingAudioUrl) {
-                showToast('Falta tu audio', 'Sube un archivo de audio o graba un mensaje antes de publicar.', 'mic');
+            const name = document.getElementById('greetingName').value.trim();
+            const city = document.getElementById('greetingCity').value.trim();
+            const to = document.getElementById('greetingTo').value.trim();
+            const message = document.getElementById('greetingMessage').value.trim();
+
+            if (!pendingAudioBlob) {
+                showToast('Falta el audio', 'Sube un archivo de audio o graba tu saludo antes de publicar.', 'alert-circle');
                 return;
             }
-            const name = document.getElementById('greetName').value.trim();
-            const city = document.getElementById('greetCity').value.trim();
-            const to = document.getElementById('greetTo').value.trim();
-            const message = document.getElementById('greetMessage').value.trim();
+
+            const submitBtn = document.getElementById('submitGreetingBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Guardando...';
+
             const accents = [
                 'from-red-500 to-amber-500',
-                'from-emerald-500 to-teal-500',
-                'from-amber-400 to-red-500'
+                'from-emerald-600 to-teal-500',
+                'from-rose-600 to-red-500',
+                'from-amber-500 to-emerald-600'
             ];
-            const accent = accents[Math.floor(Math.random() * accents.length)];
+            const accent = accents[christmasGreetings.length % accents.length];
             const cleanFileName = buildCleanDownloadName(name, pendingAudioName);
 
-            // Si Supabase está configurado, subimos el audio al Storage y guardamos en la base de datos
-            if (supabaseClient && pendingAudioBlob) {
+            if (supabaseClient || (SUPABASE_URL && SUPABASE_ANON_KEY)) {
                 try {
-                    showToast('Subiendo audio...', 'Guardando tu saludo de Navidad en la nube.', 'upload-cloud');
-                    const storagePath = `${Date.now()}-${cleanFileName}`;
-                    const { error: uploadError } = await supabaseClient.storage
-                        .from(SUPABASE_BUCKET)
-                        .upload(storagePath, pendingAudioBlob, {
-                            contentType: pendingAudioBlob.type || 'audio/mpeg',
-                            upsert: false
-                        });
-                    if (uploadError) throw uploadError;
+                    const { publicUrl: audioPublicUrl, safeName } = await uploadAudioToSupabase(pendingAudioBlob, cleanFileName);
+                    const payload = {
+                        name,
+                        city,
+                        dedicated_to: to,
+                        message,
+                        audio_url: audioPublicUrl,
+                        file_name: safeName,
+                        source_type: pendingAudioType || 'Saludo',
+                        accent
+                    };
 
-                    const { data: publicUrlData } = supabaseClient.storage
-                        .from(SUPABASE_BUCKET)
-                        .getPublicUrl(storagePath);
-
-                    const audioPublicUrl = publicUrlData.publicUrl;
-
-                    const { data: insertedRow, error: insertError } = await supabaseClient
+                    let insertedRow = null;
+                    const { data: sdkRow, error: insertError } = await supabaseClient
                         .from(SUPABASE_TABLE)
-                        .insert([{
-                            name,
-                            city,
-                            dedicated_to: to,
-                            message,
-                            audio_url: audioPublicUrl,
-                            file_name: cleanFileName,
-                            source_type: pendingAudioType || 'Saludo',
-                            accent
-                        }])
+                        .insert([payload])
                         .select()
                         .single();
 
-                    if (insertError) throw insertError;
+                    if (insertError) {
+                        try {
+                            insertedRow = await insertGreetingViaRest(payload);
+                        } catch (_) {
+                            throw new Error(`Tabla (${SUPABASE_TABLE}): ${formatSupabaseError(insertError)}`);
+                        }
+                    } else {
+                        insertedRow = sdkRow;
+                    }
 
                     christmasGreetings.unshift({
                         id: insertedRow.id,
@@ -1193,181 +919,174 @@
                         city,
                         to,
                         message,
-                        date: 'Justo ahora',
+                        date: 'Ahora mismo',
                         audioUrl: audioPublicUrl,
-                        fileName: cleanFileName,
+                        fileName: safeName,
                         isUser: true,
                         isCloud: true,
-                        type: pendingAudioType || 'Saludo',
+                        type: pendingAudioType || 'Nube',
                         accent
                     });
 
+                    saveLocalGreetingsBackup();
                     document.getElementById('greetingForm').reset();
                     clearPendingAudio();
                     renderGreetings();
+                    setSupabaseStatus('Saludo guardado en Supabase correctamente.', 'ok');
                     showToast('¡Guardado en la nube!', `Tu saludo ya está disponible para todos los oyentes, ${name}.`, 'gift');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Publicar Saludo de Navidad';
                     return;
                 } catch (err) {
                     console.error('Error subiendo a Supabase:', err);
-                    showToast('Error en la nube', 'No se pudo subir a Supabase. Se publicará localmente en esta sesión.', 'alert-circle');
+                    const msg = err?.message || 'Error desconocido al conectar con Supabase.';
+                    setSupabaseStatus(`No se pudo guardar en la nube: ${msg}`, 'error');
+                    showToast('Error Supabase', `${msg} (Se guardó solo en esta pestaña).`, 'alert-circle');
                 }
+            } else {
+                setSupabaseStatus('Modo local: Supabase no está inicializado.', 'error');
+                showToast('Modo local', 'Supabase no está inicializado; el audio solo quedará en esta pestaña.', 'info');
             }
 
+            const localUrl = URL.createObjectURL(pendingAudioBlob);
             christmasGreetings.unshift({
-                id: 'user-' + Date.now(),
+                id: 'local-' + Date.now(),
                 name,
                 city,
                 to,
                 message,
-                date: 'Justo ahora',
-                audioUrl: pendingAudioUrl,
+                date: 'Ahora mismo (local)',
+                audioUrl: localUrl,
                 fileName: cleanFileName,
                 isUser: true,
-                type: pendingAudioType || 'Saludo',
+                isCloud: false,
+                type: pendingAudioType || 'Local',
                 accent
             });
 
             document.getElementById('greetingForm').reset();
             clearPendingAudio();
             renderGreetings();
-            showToast('¡Feliz Navidad!', `Tu saludo fue publicado en el muro, ${name}.`, 'gift');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Publicar Saludo de Navidad';
         }
 
-        function deleteGreeting(id) {
-            const idx = christmasGreetings.findIndex(g => g.id === id);
+        async function deleteGreeting(id) {
+            const idx = christmasGreetings.findIndex(g => String(g.id) === String(id));
             if (idx === -1) return;
+            const target = christmasGreetings[idx];
+
+            if (target.isCloud && supabaseClient) {
+                try {
+                    const { error } = await supabaseClient.from(SUPABASE_TABLE).delete().eq('id', target.id);
+                    if (error) throw error;
+                } catch (err) {
+                    showToast('Aviso', 'No se pudo borrar de la nube: ' + (err?.message || ''), 'alert-circle');
+                }
+            }
+
             christmasGreetings.splice(idx, 1);
+            saveLocalGreetingsBackup();
             renderGreetings();
-            showToast('Saludo eliminado', 'El audio fue quitado del muro navideño.', 'trash-2');
         }
 
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
+        async function downloadGreeting(id) {
+            const g = christmasGreetings.find(item => String(item.id) === String(id));
+            if (!g || !g.audioUrl) return;
+            try {
+                const res = await fetch(g.audioUrl);
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = g.fileName || buildCleanDownloadName(g.name, 'audio.mp3');
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 2000);
+                showToast('Descargando', `Guardando ${a.download}`, 'download');
+            } catch (_) {
+                showToast('Error al descargar', 'No se pudo descargar el archivo de audio.', 'alert-circle');
+            }
         }
 
         function renderGreetings() {
-            const wall = document.getElementById('greetingsWall');
             const countLabel = document.getElementById('greetingsCountLabel');
+            const list = document.getElementById('greetingsList');
             countLabel.textContent = `${christmasGreetings.length} ${christmasGreetings.length === 1 ? 'saludo publicado' : 'saludos publicados'}`;
 
-            if (christmasGreetings.length === 0) {
-                wall.innerHTML = `<div class="bg-white/80 rounded-3xl p-8 text-center text-slate-500 border-2 border-dashed border-amber-200">Aún no hay saludos publicados. ¡Sé el primero en enviar el tuyo!</div>`;
+            if (!christmasGreetings.length) {
+                list.innerHTML = `
+                    <div class="p-8 rounded-3xl bg-white/80 border border-dashed border-amber-300 text-center space-y-2">
+                        <p class="font-display font-bold text-lg text-slate-800">Aún no hay saludos publicados</p>
+                        <p class="text-xs text-slate-500">Sé la primera persona en subir o grabar un saludo navideño.</p>
+                    </div>
+                `;
                 return;
             }
 
-            wall.innerHTML = christmasGreetings.map(g => `
-                <article class="bg-white/95 backdrop-blur-md rounded-3xl p-5 border-2 border-white shadow-md hover:shadow-lg transition space-y-3 relative overflow-hidden">
-                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r ${g.accent}"></div>
-                    <div class="flex items-start justify-between gap-3 pt-1">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${g.accent} text-white flex items-center justify-center shadow-sm shrink-0">
-                                <i data-lucide="${g.isUser ? 'mic' : 'gift'}" class="w-5 h-5"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h4 class="font-display font-bold text-base text-deep truncate">${escapeHtml(g.name)}</h4>
-                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                                        <i data-lucide="map-pin" class="w-3 h-3"></i> ${escapeHtml(g.city)}
-                                    </span>
-                                </div>
-                                <p class="text-xs text-red-600 font-semibold mt-0.5">Para: ${escapeHtml(g.to)}</p>
-                            </div>
+            list.innerHTML = christmasGreetings.map(g => `
+                <div class="p-5 rounded-3xl bg-white border border-amber-200/80 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r ${g.accent} text-white">${g.type || 'Saludo'}</span>
+                            <h4 class="font-display font-bold text-lg text-slate-900 mt-1">${escapeHtml(g.name)} <span class="text-xs font-sans font-medium text-slate-500">• ${escapeHtml(g.city)}</span></h4>
+                            <p class="text-xs font-semibold text-red-700">Para: ${escapeHtml(g.to)}</p>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-[10px] font-medium text-slate-400 hidden sm:inline">${g.date}</span>
-                            ${g.isUser ? `
-                                <button onclick="deleteGreeting('${g.id}')" class="p-1.5 rounded-xl bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition" title="Eliminar mi saludo">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            ` : `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Destacado</span>`}
-                        </div>
-                    </div>
-
-                    ${g.message ? `<p class="text-sm text-slate-600 bg-slate-50 rounded-2xl px-4 py-2.5 border border-slate-100 italic">“${escapeHtml(g.message)}”</p>` : ''}
-
-                    ${g.audioUrl ? `
-                        <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                            <audio controls src="${g.audioUrl}" class="w-full h-10 rounded-xl"></audio>
-                            <button type="button" onclick="downloadGreeting('${g.id}')" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-bold text-xs shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-95 transition" title="Descargar ${escapeHtml(g.fileName || 'audio')}">
-                                <i data-lucide="download" class="w-4 h-4"></i>
-                                <span>Descargar</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-slate-400">${escapeHtml(g.date)}</span>
+                            <button onclick="deleteGreeting('${g.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Eliminar">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </div>
-                    ` : ''}
-                </article>
+                    </div>
+                    ${g.message ? `<p class="text-sm text-slate-700">${escapeHtml(g.message)}</p>` : ''}
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <audio controls src="${g.audioUrl}" class="w-full h-10"></audio>
+                        <button onclick="downloadGreeting('${g.id}')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition flex items-center justify-center gap-1.5 shrink-0">
+                            <i data-lucide="download" class="w-4 h-4"></i> Descargar
+                        </button>
+                    </div>
+                </div>
             `).join('');
             lucide.createIcons();
         }
 
-        // Microphone Recorder (MediaRecorder)
-        let mediaRecorder = null;
-        let recordedChunks = [];
-        let recInterval = null;
-        let recSeconds = 0;
-
-        async function startRecording() {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showToast('No compatible', 'Tu navegador no permite grabar audio.', 'alert-circle');
-                return;
-            }
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                recordedChunks = [];
-                mediaRecorder = new MediaRecorder(stream);
-                mediaRecorder.ondataavailable = e => {
-                    if (e.data.size > 0) recordedChunks.push(e.data);
-                };
-                mediaRecorder.onstop = () => {
-                    const blob = new Blob(recordedChunks, { type: 'audio/webm' });
-                    pendingAudioBlob = blob;
-                    pendingAudioUrl = URL.createObjectURL(blob);
-                    pendingAudioName = `saludo-navidad-${new Date().toLocaleTimeString().replace(/:/g, '-')}.webm`;
-                    pendingAudioType = 'Grabación de voz';
-                    showPendingAudioPreview();
-                    stream.getTracks().forEach(t => t.stop());
-                    showToast('¡Grabación lista!', 'Ahora completa tus datos y pulsa Publicar Saludo.', 'mic');
-                };
-                mediaRecorder.start();
-
-                document.getElementById('btnStartRec').disabled = true;
-                document.getElementById('btnStartRec').classList.add('opacity-50', 'cursor-not-allowed');
-                document.getElementById('btnStopRec').disabled = false;
-                document.getElementById('btnStopRec').className = 'flex-1 py-2 px-3 rounded-xl bg-deep text-white font-display font-semibold text-xs transition flex items-center justify-center gap-1.5 hover:bg-slate-800';
-
-                recSeconds = 0;
-                recInterval = setInterval(() => {
-                    recSeconds++;
-                    const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
-                    const s = String(recSeconds % 60).padStart(2, '0');
-                    document.getElementById('recTimer').textContent = `${m}:${s}`;
-                }, 1000);
-            } catch (err) {
-                showToast('Micrófono denegado', 'Autoriza el uso del micrófono para grabar tu saludo.', 'mic-off');
-            }
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
-        function stopRecording() {
-            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
-                mediaRecorder.stop();
-            }
-            clearInterval(recInterval);
-            document.getElementById('recTimer').textContent = '00:00';
-            document.getElementById('btnStartRec').disabled = false;
-            document.getElementById('btnStartRec').classList.remove('opacity-50', 'cursor-not-allowed');
-            document.getElementById('btnStopRec').disabled = true;
-            document.getElementById('btnStopRec').className = 'flex-1 py-2 px-3 rounded-xl bg-slate-200 text-slate-500 font-display font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-not-allowed';
+        let toastTimer = null;
+        function showToast(title, message, icon = 'sparkles') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').setAttribute('data-lucide', icon);
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            lucide.createIcons();
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4500);
         }
 
-        // Initial Render on Load
         window.addEventListener('DOMContentLoaded', () => {
             renderWeather();
             loadWeatherData();
             renderNews();
             renderZodiac();
-            initDemoGreetingsAudio();
+            const cached = loadLocalGreetingsBackup();
+            if (cached.length) {
+                christmasGreetings.push(...cached);
+            }
             renderGreetings();
+            testSupabaseConnection();
             loadGreetingsFromSupabase();
             fetchNowPlayingMetadata();
             setInterval(fetchNowPlayingMetadata, 20000);
