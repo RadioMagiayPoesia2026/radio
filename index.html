@@ -353,6 +353,43 @@
         </div>
     </div>
 
+    <!-- Modal de detalle del Horóscopo -->
+    <div id="zodiacModal" onclick="if (event.target === this) closeZodiacModal()" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span id="modalZodiacSymbol" class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl font-bold shrink-0"></span>
+                    <div>
+                        <h3 id="modalZodiacTitle" class="font-display text-2xl font-bold text-slate-900"></h3>
+                        <p id="modalZodiacDates" class="text-xs font-semibold text-purple-600"></p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeZodiacModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600" aria-label="Cerrar horóscopo">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p id="modalZodiacDetail" class="text-sm text-slate-700 leading-relaxed"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-3 rounded-2xl bg-rose-50 text-rose-800 space-y-1">
+                    <p class="font-bold">Amor</p>
+                    <p id="modalZodiacLove"></p>
+                </div>
+                <div class="p-3 rounded-2xl bg-amber-50 text-amber-800 space-y-1">
+                    <p class="font-bold">Trabajo</p>
+                    <p id="modalZodiacWork"></p>
+                </div>
+                <div class="p-3 rounded-2xl bg-emerald-50 text-emerald-800 space-y-1">
+                    <p class="font-bold">Salud</p>
+                    <p id="modalZodiacHealth"></p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-600">
+                <span>Número de la suerte: <strong id="modalZodiacNumber" class="text-purple-700"></strong></span>
+                <span>Color del día: <strong id="modalZodiacColor" class="text-purple-700"></strong></span>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast de notificaciones -->
     <div id="toast" class="fixed bottom-24 right-4 z-50 hidden max-w-sm bg-slate-900 text-white rounded-2xl px-4 py-3 shadow-2xl border border-white/15 items-start gap-3">
         <i id="toastIcon" data-lucide="sparkles" class="w-5 h-5 text-amber-300 shrink-0 mt-0.5"></i>
@@ -400,6 +437,22 @@
         const POLL_VOTED_KEY = `rmp_poll_voted_${POLL_ID}`;
         const POLL_LOCAL_COUNTS_KEY = `rmp_poll_counts_${POLL_ID}`;
 
+        // Inicialización de Supabase
+        let supabaseClient = null;
+        try {
+            if (window.supabase && typeof window.supabase.createClient === 'function') {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (err) {
+            console.warn('No se pudo inicializar Supabase:', err);
+        }
+
+        function formatSupabaseError(err, fallback = 'Error desconocido') {
+            if (!err) return fallback;
+            const parts = [err.message, err.details, err.hint, err.code].filter(Boolean);
+            return parts.length ? parts.join(' | ') : String(err);
+        }
+
         // Modo Nocturno / Día
         function applyTheme(mode) {
             const isDark = mode === 'dark';
@@ -423,7 +476,7 @@
         const pollOptions = [
             { id: 'baladas', label: 'Baladas y Románticas', color: 'from-rose-500 to-pink-500' },
             { id: 'clasicos', label: 'Clásicos 80s y 90s', color: 'from-amber-500 to-orange-500' },
-            { id: 'pop', label: 'Lo Mejor del Pop del Momento', color: 'from-emerald-500 to-teal-500' },
+            { id: 'pop', label: 'Lo mejor del Pop', color: 'from-emerald-500 to-teal-500' },
             { id: 'rock', label: 'Rock Nacional e Internacional', color: 'from-indigo-500 to-purple-500' }
         ];
         let pollCounts = { baladas: 0, clasicos: 0, folklore: 0, poesia: 0 };
@@ -715,30 +768,55 @@
 
         // Horóscopo
         const zodiacSigns = [
-            { sign: 'Aries', symbol: '♈', tip: 'Impulso creativo y reencuentros.' },
-            { sign: 'Tauro', symbol: '♉', tip: 'Calma en el hogar y buena mesa.' },
-            { sign: 'Géminis', symbol: '♊', tip: 'Mensajes que abren puertas.' },
-            { sign: 'Cáncer', symbol: '♋', tip: 'Emoción sincera y afecto.' },
-            { sign: 'Leo', symbol: '♌', tip: 'Brillo propio en reuniones.' },
-            { sign: 'Virgo', symbol: '♍', tip: 'Orden simple y claridad.' },
-            { sign: 'Libra', symbol: '♎', tip: 'Armonía y música suave.' },
-            { sign: 'Escorpio', symbol: '♏', tip: 'Intuición aguda para decidir.' },
-            { sign: 'Sagitario', symbol: '♐', tip: 'Ganas de viajar y celebrar.' },
-            { sign: 'Capricornio', symbol: '♑', tip: 'Metas firmes para cerrar el año.' },
-            { sign: 'Acuario', symbol: '♒', tip: 'Ideas frescas y comunidad.' },
-            { sign: 'Piscis', symbol: '♓', tip: 'Poesía, sueños y gratitud.' }
+            { sign: 'Aries', symbol: '♈', dates: '21 mar - 19 abr', tip: 'Impulso creativo y reencuentros.', detail: 'Hoy tu energía se enciende con buenas noticias. Es un gran momento para retomar una conversación pendiente y dar el primer paso.', love: 'Sinceridad que acerca corazones.', work: 'Avances en ideas que parecían detenidas.', health: 'Camina al aire libre para despejar la mente.', number: '7', color: 'Rojo coral' },
+            { sign: 'Tauro', symbol: '♉', dates: '20 abr - 20 may', tip: 'Calma en el hogar y buena mesa.', detail: 'La tranquilidad será tu mejor aliada. Disfruta los pequeños placeres y dedica un rato a quienes te hacen sentir en paz.', love: 'Gestos simples valen oro.', work: 'Ordena tus prioridades sin apuro.', health: 'Cuida tu descanso nocturno.', number: '4', color: 'Verde esmeralda' },
+            { sign: 'Géminis', symbol: '♊', dates: '21 may - 20 jun', tip: 'Mensajes que abren puertas.', detail: 'Una llamada o mensaje inesperado puede alegrarte la jornada. Mantén la mente abierta a nuevos planes.', love: 'Buen humor y complicidad.', work: 'Tu palabra convence en reuniones.', health: 'Hidrátate bien durante el día.', number: '11', color: 'Amarillo sol' },
+            { sign: 'Cáncer', symbol: '♋', dates: '21 jun - 22 jul', tip: 'Emoción sincera y afecto.', detail: 'Te sentirás especialmente conectado con tu familia y tus recuerdos. Comparte música o una buena charla.', love: 'Calidez y apoyo mutuo.', work: 'Confía en tu intuición práctica.', health: 'Baja el ritmo en la tarde.', number: '2', color: 'Blanco perla' },
+            { sign: 'Leo', symbol: '♌', dates: '23 jul - 22 ago', tip: 'Brillo propio en reuniones.', detail: 'Tu entusiasmo contagia a los demás. Aprovecha para impulsar un proyecto personal o reunir a tus cercanos.', love: 'Pasión y palabras bonitas.', work: 'Reconocimiento a tu esfuerzo.', health: 'Energía alta, evita trasnochar.', number: '9', color: 'Dorado' },
+            { sign: 'Virgo', symbol: '♍', dates: '23 ago - 22 sep', tip: 'Orden simple y claridad.', detail: 'Resolverás un detalle que te tenía inquieto y te sentirás mucho más liviano. Confía en lo que ya construiste.', love: 'Paciencia y escucha atenta.', work: 'Excelente día para planificar.', health: 'Estira espalda y cuello.', number: '6', color: 'Azul cielo' },
+            { sign: 'Libra', symbol: '♎', dates: '23 sep - 22 oct', tip: 'Armonía y música suave.', detail: 'Buscas equilibrio y hoy lo encontrarás en compañía de personas positivas. Un rato de música te renovará.', love: 'Romance en calma y equilibrio.', work: 'Acuerdos favorables para todos.', health: 'Respira profundo ante el estrés.', number: '8', color: 'Rosa pastel' },
+            { sign: 'Escorpio', symbol: '♏', dates: '23 oct - 21 nov', tip: 'Intuición aguda para decidir.', detail: 'Verás con claridad lo que otros pasan por alto. Sigue tu instinto y no temas cerrar un ciclo.', love: 'Intensidad y transparencia.', work: 'Buen ojo para negociar.', health: 'Renueva tus energías durmiendo bien.', number: '13', color: 'Burdeos' },
+            { sign: 'Sagitario', symbol: '♐', dates: '22 nov - 21 dic', tip: 'Ganas de viajar y celebrar.', detail: 'El optimismo está de tu lado. Es un día ideal para proyectar paseos, compartir risas y mirar adelante.', love: 'Aventura y alegría compartida.', work: 'Nuevas oportunidades en el horizonte.', health: 'Buen ánimo y vitalidad.', number: '3', color: 'Violeta' },
+            { sign: 'Capricornio', symbol: '♑', dates: '22 dic - 19 ene', tip: 'Metas firmes para cerrar el año.', detail: 'Tu constancia empieza a rendir frutos. Date permiso de celebrar tus logros antes de fijar la próxima meta.', love: 'Estabilidad y compromiso.', work: 'Paso firme hacia tus objetivos.', health: 'Desconecta de pantallas un rato.', number: '10', color: 'Gris plata' },
+            { sign: 'Acuario', symbol: '♒', dates: '20 ene - 18 feb', tip: 'Ideas frescas y comunidad.', detail: 'Tu creatividad brilla cuando trabajas con otros. Anota las ideas que surjan hoy, valen mucho.', love: 'Amistad que fortalece el vínculo.', work: 'Innovación y soluciones rápidas.', health: 'Toma aire fresco al atardecer.', number: '22', color: 'Turquesa' },
+            { sign: 'Piscis', symbol: '♓', dates: '19 feb - 20 mar', tip: 'Poesía, sueños y gratitud.', detail: 'Un día ideal para la inspiración, el arte y la gratitud. Escucha tu canción favorita y confía en el proceso.', love: 'Ternura y conexión profunda.', work: 'Sigue tu creatividad sin miedo.', health: 'Dedica tiempo a tu paz mental.', number: '12', color: 'Lavanda' }
         ];
 
         function renderZodiac() {
-            document.getElementById('zodiacGrid').innerHTML = zodiacSigns.map(z => `
-                <div class="p-4 rounded-2xl bg-white border border-purple-100 shadow-sm space-y-1.5">
+            document.getElementById('zodiacGrid').innerHTML = zodiacSigns.map((z, idx) => `
+                <button type="button" onclick="openZodiacModal(${idx})" class="w-full text-left p-4 rounded-2xl bg-white border border-purple-100 hover:border-purple-300 hover:shadow-md active:scale-[0.98] transition shadow-sm space-y-1.5 cursor-pointer">
                     <div class="flex items-center justify-between">
                         <span class="font-display font-bold text-slate-900">${z.sign}</span>
                         <span class="text-lg text-purple-600">${z.symbol}</span>
                     </div>
                     <p class="text-xs text-slate-600">${z.tip}</p>
-                </div>
+                    <span class="inline-block text-[11px] font-bold text-purple-600 pt-1">Ver horóscopo →</span>
+                </button>
             `).join('');
+        }
+
+        function openZodiacModal(index) {
+            const z = zodiacSigns[index];
+            if (!z) return;
+            document.getElementById('modalZodiacSymbol').textContent = z.symbol;
+            document.getElementById('modalZodiacTitle').textContent = z.sign;
+            document.getElementById('modalZodiacDates').textContent = z.dates;
+            document.getElementById('modalZodiacDetail').textContent = z.detail;
+            document.getElementById('modalZodiacLove').textContent = z.love;
+            document.getElementById('modalZodiacWork').textContent = z.work;
+            document.getElementById('modalZodiacHealth').textContent = z.health;
+            document.getElementById('modalZodiacNumber').textContent = z.number;
+            document.getElementById('modalZodiacColor').textContent = z.color;
+            const modal = document.getElementById('zodiacModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeZodiacModal() {
+            const modal = document.getElementById('zodiacModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
         // Saludos de Navidad (inicia vacío)
