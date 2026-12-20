@@ -64,6 +64,61 @@
             background: rgba(139, 92, 246, 0.35);
             border-radius: 999px;
         }
+        /* Modo Nocturno */
+        body.dark-mode {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.22), transparent 38%),
+                radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.16), transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(14, 165, 233, 0.14), transparent 44%),
+                #0b1120;
+            color: #e2e8f0;
+        }
+        body.dark-mode header {
+            background: rgba(15, 23, 42, 0.88) !important;
+            border-color: rgba(148, 163, 184, 0.18) !important;
+        }
+        body.dark-mode nav a {
+            color: #e2e8f0;
+        }
+        body.dark-mode nav a:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        body.dark-mode .glass-card {
+            background: rgba(15, 23, 42, 0.82);
+            border-color: rgba(148, 163, 184, 0.18);
+            box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+        }
+        body.dark-mode .festive-card {
+            background:
+                radial-gradient(circle at top right, rgba(239, 68, 68, 0.18), transparent 42%),
+                radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.18), transparent 45%),
+                rgba(15, 23, 42, 0.9);
+            border-color: rgba(251, 191, 36, 0.35);
+        }
+        body.dark-mode .bg-white,
+        body.dark-mode .bg-white\/95,
+        body.dark-mode .bg-white\/90,
+        body.dark-mode .bg-white\/80 {
+            background-color: rgba(30, 41, 59, 0.92) !important;
+            border-color: rgba(148, 163, 184, 0.22) !important;
+        }
+        body.dark-mode .text-slate-900,
+        body.dark-mode .text-slate-800 {
+            color: #f1f5f9 !important;
+        }
+        body.dark-mode .text-slate-700,
+        body.dark-mode .text-slate-600 {
+            color: #cbd5e1 !important;
+        }
+        body.dark-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.dark-mode input,
+        body.dark-mode textarea {
+            background-color: rgba(15, 23, 42, 0.85) !important;
+            color: #f8fafc !important;
+            border-color: rgba(148, 163, 184, 0.3) !important;
+        }
     </style>
 </head>
 <body class="pb-28 antialiased">
@@ -87,15 +142,21 @@
                 <a href="#clima" class="px-3 py-2 rounded-xl hover:bg-amber-100/70 transition">El Tiempo</a>
                 <a href="#noticias" class="px-3 py-2 rounded-xl hover:bg-rose-100/70 transition">Noticias</a>
                 <a href="#horoscopo" class="px-3 py-2 rounded-xl hover:bg-purple-100/70 transition">Horóscopo</a>
+                <a href="#encuesta" class="px-3 py-2 rounded-xl hover:bg-indigo-100/70 transition">Encuesta</a>
                 <a href="#navidad" class="px-3 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 transition flex items-center gap-1.5">
                     <span>🎄</span> Saludos de Navidad
                 </a>
             </nav>
 
-            <button id="headerPlayBtn" onclick="toggleRadio()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-display font-semibold text-sm shadow-md hover:brightness-105 active:scale-95 transition flex items-center gap-2">
-                <i id="headerPlayIcon" data-lucide="play" class="w-4 h-4 fill-current"></i>
-                <span id="headerPlayText">Escuchar</span>
-            </button>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center justify-center" title="Cambiar modo nocturno/día" aria-label="Cambiar modo nocturno o día">
+                    <i id="themeToggleIcon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+                <button id="headerPlayBtn" onclick="toggleRadio()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-display font-semibold text-sm shadow-md hover:brightness-105 active:scale-95 transition flex items-center gap-2">
+                    <i id="headerPlayIcon" data-lucide="play" class="w-4 h-4 fill-current"></i>
+                    <span id="headerPlayText">Escuchar</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -182,6 +243,25 @@
             <div id="zodiacGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
         </section>
 
+        <!-- Encuesta Semanal Interactiva -->
+        <section id="encuesta" class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-100 px-3 py-1 rounded-full">
+                        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Tu Voz en la Radio
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Encuesta Semanal</h2>
+                    <p id="pollQuestion" class="text-sm text-slate-600 mt-1">¿Qué estilo musical quieres escuchar más este fin de semana?</p>
+                </div>
+                <span id="pollTotalVotes" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-indigo-50 text-indigo-700 font-display font-semibold text-sm self-start sm:self-auto">
+                    0 votos totales
+                </span>
+            </div>
+
+            <div id="pollOptionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <p id="pollFootNote" class="text-xs text-slate-500">Elige una opción para registrar tu voto y ver los resultados en vivo.</p>
+        </section>
+
         <!-- Saludos de Navidad con Supabase -->
         <section id="navidad" class="festive-card rounded-[2rem] p-6 sm:p-8 space-y-6 relative overflow-hidden">
             <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -196,14 +276,6 @@
                     <i data-lucide="heart-handshake" class="w-4 h-4"></i>
                     <span id="greetingsCountLabel">0 saludos publicados</span>
                 </div>
-            </div>
-
-            <!-- Estado de conexión con Supabase para diagnóstico -->
-            <div id="supabaseStatusBanner" class="relative z-10 rounded-2xl px-4 py-3 text-xs font-medium bg-amber-50 border border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span id="supabaseStatusText">Verificando conexión con Supabase...</span>
-                <button type="button" onclick="testSupabaseConnection()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-display font-bold hover:bg-amber-100 transition shrink-0">
-                    Probar conexión
-                </button>
             </div>
 
             <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -321,54 +393,138 @@
         const SUPABASE_ANON_KEY = 'sb_publishable_4A7geNKgYAl6F23rdgo2AQ_kKJCH8Mx';
         const SUPABASE_BUCKET = 'saludos-navidad';
         const SUPABASE_TABLE = 'saludos_navidad';
+        const SUPABASE_POLL_TABLE = 'encuesta_semanal';
         const LOCAL_GREETINGS_KEY = 'rmp_christmas_greetings_v1';
+        const THEME_STORAGE_KEY = 'rmp_theme_mode';
+        const POLL_ID = 'semana-actual';
+        const POLL_VOTED_KEY = `rmp_poll_voted_${POLL_ID}`;
+        const POLL_LOCAL_COUNTS_KEY = `rmp_poll_counts_${POLL_ID}`;
 
-        function formatSupabaseError(err, fallback = 'Error de Supabase') {
-            if (!err) return fallback;
-            const parts = [err.message, err.details, err.hint, err.code].filter(Boolean);
-            return parts.length ? parts.join(' | ') : fallback;
-        }
-
-        let supabaseClient = null;
-        try {
-            if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        // Modo Nocturno / Día
+        function applyTheme(mode) {
+            const isDark = mode === 'dark';
+            document.body.classList.toggle('dark-mode', isDark);
+            const icon = document.getElementById('themeToggleIcon');
+            if (icon) {
+                icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+                lucide.createIcons();
             }
-        } catch (e) {
-            console.warn('No se pudo inicializar Supabase:', e);
         }
 
-        // Estado de reproducción
-        let isPlaying = false;
-        const radioAudio = document.getElementById('radioAudio');
-        radioAudio.volume = 0.85;
+        function toggleTheme() {
+            const nextMode = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+            applyTheme(nextMode);
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, nextMode);
+            } catch (_) {}
+        }
 
-        function updatePlayUI(playing) {
-            isPlaying = playing;
-            const iconName = playing ? 'pause' : 'play';
-            ['headerPlayIcon', 'heroPlayIcon', 'barPlayIcon'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.setAttribute('data-lucide', iconName);
-            });
-            document.getElementById('headerPlayText').textContent = playing ? 'Pausar' : 'Escuchar';
-            document.getElementById('heroPlayText').textContent = playing ? 'Pausar Radio en Vivo' : 'Reproducir Radio en Vivo';
+        // Encuesta Semanal Interactiva
+        const pollOptions = [
+            { id: 'baladas', label: 'Baladas y Románticas', color: 'from-rose-500 to-pink-500' },
+            { id: 'clasicos', label: 'Clásicos 80s y 90s', color: 'from-amber-500 to-orange-500' },
+            { id: 'folklore', label: 'Folklore y Música Chilena', color: 'from-emerald-500 to-teal-500' },
+            { id: 'poesia', label: 'Poesía Musicalizada', color: 'from-indigo-500 to-purple-500' }
+        ];
+        let pollCounts = { baladas: 0, clasicos: 0, folklore: 0, poesia: 0 };
+        let userVotedOption = null;
+
+        try {
+            userVotedOption = localStorage.getItem(POLL_VOTED_KEY);
+            const savedCounts = localStorage.getItem(POLL_LOCAL_COUNTS_KEY);
+            if (savedCounts) {
+                pollCounts = { ...pollCounts, ...JSON.parse(savedCounts) };
+            }
+        } catch (_) {}
+
+        function renderPoll() {
+            const container = document.getElementById('pollOptionsContainer');
+            const totalEl = document.getElementById('pollTotalVotes');
+            const noteEl = document.getElementById('pollFootNote');
+            if (!container || !totalEl) return;
+
+            const total = Object.values(pollCounts).reduce((sum, n) => sum + Number(n || 0), 0);
+            totalEl.textContent = `${total} ${total === 1 ? 'voto total' : 'votos totales'}`;
+
+            container.innerHTML = pollOptions.map(opt => {
+                const count = Number(pollCounts[opt.id] || 0);
+                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                const isSelected = userVotedOption === opt.id;
+                return `
+                    <button type="button" onclick="votePoll('${opt.id}')" class="w-full text-left p-4 rounded-2xl bg-white border ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-200' : 'border-slate-200 hover:border-indigo-300'} transition space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-display font-bold text-slate-900 flex items-center gap-2">
+                                ${isSelected ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-600"></i>' : ''}
+                                ${escapeHtml(opt.label)}
+                            </span>
+                            <span class="text-xs font-bold text-slate-600">${userVotedOption ? `${pct}% (${count})` : 'Votar'}</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                            <div class="h-full rounded-full bg-gradient-to-r ${opt.color} transition-all duration-500" style="width: ${userVotedOption ? pct : 0}%"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            if (noteEl) {
+                noteEl.textContent = userVotedOption
+                    ? '¡Gracias por votar! Estos son los resultados acumulados.'
+                    : 'Elige una opción para registrar tu voto y ver los resultados en vivo.';
+            }
             lucide.createIcons();
         }
 
-        async function toggleRadio() {
-            if (!isPlaying) {
+        async function loadPollVotesFromSupabase() {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from(SUPABASE_POLL_TABLE)
+                    .select('option_id')
+                    .eq('poll_id', POLL_ID);
+                if (error) throw error;
+                if (Array.isArray(data)) {
+                    const fresh = { baladas: 0, clasicos: 0, folklore: 0, poesia: 0 };
+                    data.forEach(row => {
+                        if (Object.prototype.hasOwnProperty.call(fresh, row.option_id)) {
+                            fresh[row.option_id] += 1;
+                        }
+                    });
+                    pollCounts = fresh;
+                    try {
+                        localStorage.setItem(POLL_LOCAL_COUNTS_KEY, JSON.stringify(pollCounts));
+                    } catch (_) {}
+                    renderPoll();
+                }
+            } catch (_) {
+                // Si la tabla aún no existe, se mantiene el respaldo local sin molestar al oyente
+            }
+        }
+
+        async function votePoll(optionId) {
+            if (userVotedOption) {
+                showToast('Ya votaste', 'Gracias por participar en la encuesta de esta semana.', 'info');
+                return;
+            }
+            userVotedOption = optionId;
+            pollCounts[optionId] = Number(pollCounts[optionId] || 0) + 1;
+            try {
+                localStorage.setItem(POLL_VOTED_KEY, optionId);
+                localStorage.setItem(POLL_LOCAL_COUNTS_KEY, JSON.stringify(pollCounts));
+            } catch (_) {}
+            renderPoll();
+
+            if (supabaseClient) {
                 try {
-                    radioAudio.src = `${STREAM_URL}?t=${Date.now()}`;
-                    await radioAudio.play();
-                    updatePlayUI(true);
-                    showToast('En vivo', 'Conectado a Radio Magia y Poesía.', 'radio');
-                } catch (err) {
-                    updatePlayUI(false);
-                    showToast('Reproducción bloqueada', 'Pulsa nuevamente o revisa la conexión del streaming.', 'alert-circle');
+                    const { error } = await supabaseClient
+                        .from(SUPABASE_POLL_TABLE)
+                        .insert([{ poll_id: POLL_ID, option_id: optionId }]);
+                    if (error) throw error;
+                    showToast('¡Voto registrado!', 'Tu preferencia ya se sumó en la encuesta semanal.', 'check-circle-2');
+                } catch (_) {
+                    showToast('Voto guardado localmente', 'Crea la tabla encuesta_semanal en Supabase para sincronizar los votos.', 'info');
                 }
             } else {
-                radioAudio.pause();
-                updatePlayUI(false);
+                showToast('¡Voto registrado!', 'Gracias por participar en la encuesta.', 'check-circle-2');
             }
         }
 
@@ -1077,16 +1233,21 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || 'light';
+                applyTheme(savedTheme);
+            } catch (_) {}
             renderWeather();
             loadWeatherData();
             renderNews();
             renderZodiac();
+            renderPoll();
+            loadPollVotesFromSupabase();
             const cached = loadLocalGreetingsBackup();
             if (cached.length) {
                 christmasGreetings.push(...cached);
             }
             renderGreetings();
-            testSupabaseConnection();
             loadGreetingsFromSupabase();
             fetchNowPlayingMetadata();
             setInterval(fetchNowPlayingMetadata, 20000);
