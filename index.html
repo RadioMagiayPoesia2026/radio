@@ -371,6 +371,7 @@
         const SUPABASE_BUCKET = 'saludos-navidad';
         const SUPABASE_TABLE = 'saludos_navidad';
         const SUPABASE_POLL_TABLE = 'encuesta_semanal';
+        const SUPABASE_POLL_RESULTS_VIEW = 'encuesta_semanal_resultados';
         const LOCAL_GREETINGS_KEY = 'rmp_christmas_greetings_v1';
         const THEME_STORAGE_KEY = 'rmp_theme_mode';
         const POLL_ID = 'semana-actual';
@@ -471,15 +472,15 @@
             if (!supabaseClient) return;
             try {
                 const { data, error } = await supabaseClient
-                    .from(SUPABASE_POLL_TABLE)
-                    .select('option_id')
+                    .from(SUPABASE_POLL_RESULTS_VIEW)
+                    .select('option_id, total_votes')
                     .eq('poll_id', POLL_ID);
                 if (error) throw error;
                 if (Array.isArray(data)) {
                     const fresh = { baladas: 0, clasicos: 0, folklore: 0, poesia: 0 };
                     data.forEach(row => {
                         if (Object.prototype.hasOwnProperty.call(fresh, row.option_id)) {
-                            fresh[row.option_id] += 1;
+                            fresh[row.option_id] = Number(row.total_votes || 0);
                         }
                     });
                     pollCounts = fresh;
