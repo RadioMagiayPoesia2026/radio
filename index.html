@@ -415,14 +415,20 @@
                 <i data-lucide="volume-2" class="w-4 h-4 text-slate-300 shrink-0"></i>
                 <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.85" oninput="setVolume(this.value)" class="w-full accent-amber-400 cursor-pointer">
             </div>
+            <a href="https://streaming.viphosting.cl:8236/stream" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-amber-200 transition shrink-0" title="Abrir señal directa en otra pestaña">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Señal
+            </a>
         </div>
     </div>
 
-    <audio id="radioAudio" preload="none" crossorigin="anonymous"></audio>
+    <audio id="radioAudio" src="https://streaming.viphosting.cl:8236/stream" preload="none" playsinline></audio>
 
     <script>
         // Configuración de streaming
         const STREAM_URL = 'https://streaming.viphosting.cl:8236/stream';
+        const STREAM_FALLBACK_URL = 'https://streaming.viphosting.cl:8236/;';
+        const STREAM_MP3_FALLBACK_URL = 'https://streaming.viphosting.cl:8236/;stream.mp3';
         const STREAM_BASE = 'https://streaming.viphosting.cl:8236';
 
         // Configuración de Supabase
@@ -588,6 +594,82 @@
 
         function setVolume(val) {
             radioAudio.volume = Number(val);
+        }
+
+        // Control del reproductor de radio en vivo
+        const radioAudio = document.getElementById('radioAudio');
+        let isPlaying = false;
+
+        function updatePlayButtons(playing) {
+            isPlaying = playing;
+            const iconName = playing ? 'pause' : 'play';
+            ['headerPlayIcon', 'heroPlayIcon', 'barPlayIcon'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.setAttribute('data-lucide', iconName);
+            });
+            const headerText = document.getElementById('headerPlayText');
+            const heroText = document.getElementById('heroPlayText');
+            if (headerText) headerText.textContent = playing ? 'Pausar' : 'Escuchar';
+            if (heroText) heroText.textContent = playing ? 'Pausar Radio en Vivo' : 'Reproducir Radio en Vivo';
+            lucide.createIcons();
+        }
+
+        async function toggleRadio() {
+            if (!radioAudio) return;
+            if (isPlaying) {
+                radioAudio.pause();
+                updatePlayButtons(false);
+                showToast('Radio en pausa', 'Pulsa reproducir cuando quieras volver.', 'pause');
+                return;
+            }
+            const volSlider = document.getElementById('volumeSlider');
+            if (volSlider) radioAudio.volume = Number(volSlider.value);
+
+            // Intento directo e inmediato usando el stream ya cargado en <audio>
+            try {
+                if (!radioAudio.src || !radioAudio.src.includes('viphosting.cl')) {
+                    radioAudio.src = STREAM_URL;
+                }
+                await radioAudio.play();
+                updatePlayButtons(true);
+                showToast('En vivo', 'Conectado a Radio Magia y Poesía.', 'radio');
+                return;
+            } catch (firstErr) {
+                console.warn('Primer intento directo falló, probando respaldos...', firstErr);
+            }
+
+            // Respaldos solo si el intento directo falla
+            const candidates = [
+                STREAM_URL,
+                STREAM_MP3_FALLBACK_URL,
+                STREAM_FALLBACK_URL
+            ];
+            let lastError = null;
+            for (const url of candidates) {
+                try {
+                    radioAudio.src = url;
+                    radioAudio.load();
+                    await radioAudio.play();
+                    updatePlayButtons(true);
+                    showToast('En vivo', 'Conectado a Radio Magia y Poesía.', 'radio');
+                    return;
+                } catch (err) {
+                    lastError = err;
+                    console.warn('Fallo al reproducir', url, err);
+                }
+            }
+            updatePlayButtons(false);
+            const detail = lastError ? ` (${lastError.name}: ${lastError.message})` : '';
+            showToast('Error de reproducción', `No se pudo conectar al streaming.${detail} Prueba el botón "Señal".`, 'alert-circle');
+        }
+
+        if (radioAudio) {
+            radioAudio.addEventListener('error', () => {
+                if (isPlaying) {
+                    updatePlayButtons(false);
+                    showToast('Señal interrumpida', 'Hubo un problema al cargar el audio en vivo.', 'alert-circle');
+                }
+            });
         }
 
         // Metadatos en vivo (solo texto)
