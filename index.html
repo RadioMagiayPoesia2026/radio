@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -1337,20 +1338,60 @@
         async function downloadGreeting(id) {
             const g = christmasGreetings.find(item => String(item.id) === String(id));
             if (!g || !g.audioUrl) return;
+            const baseName = (g.fileName || buildCleanDownloadName(g.name, 'audio.mp3')).replace(/\.[^.]+$/, '');
+            const mp3Name = `${baseName}.mp3`;
             try {
+                showToast('Preparando MP3', `Convirtiendo "${mp3Name}"...`, 'loader');
                 const res = await fetch(g.audioUrl);
+                if (!res.ok) throw new Error('No se pudo obtener el audio.');
                 const blob = await res.blob();
-                const url = URL.createObjectURL(blob);
+
+                let outputBlob = blob;
+                const isAlreadyMp3 = blob.type === 'audio/mpeg' || blob.type === 'audio/mp3' || /\.mp3(\?|$)/i.test(g.audioUrl);
+                if (!isAlreadyMp3 && window.lamejs) {
+                    const arrayBuffer = await blob.arrayBuffer();
+                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+                    const channels = Math.min(audioBuffer.numberOfChannels, 2);
+                    const sampleRate = audioBuffer.sampleRate;
+                    const mp3Encoder = new lamejs.Mp3Encoder(channels, sampleRate, 128);
+                    const floatTo16Bit = (floatArr) => {
+                        const out = new Int16Array(floatArr.length);
+                        for (let i = 0; i < floatArr.length; i++) {
+                            const s = Math.max(-1, Math.min(1, floatArr[i]));
+                            out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                        }
+                        return out;
+                    };
+                    const left = floatTo16Bit(audioBuffer.getChannelData(0));
+                    const right = channels > 1 ? floatTo16Bit(audioBuffer.getChannelData(1)) : null;
+                    const blockSize = 1152;
+                    const mp3Data = [];
+                    for (let i = 0; i < left.length; i += blockSize) {
+                        const leftChunk = left.subarray(i, i + blockSize);
+                        const mp3buf = channels > 1
+                            ? mp3Encoder.encodeBuffer(leftChunk, right.subarray(i, i + blockSize))
+                            : mp3Encoder.encodeBuffer(leftChunk);
+                        if (mp3buf.length > 0) mp3Data.push(mp3buf);
+                    }
+                    const flushBuf = mp3Encoder.flush();
+                    if (flushBuf.length > 0) mp3Data.push(flushBuf);
+                    outputBlob = new Blob(mp3Data, { type: 'audio/mpeg' });
+                    if (audioCtx.close) await audioCtx.close();
+                }
+
+                const url = URL.createObjectURL(outputBlob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = g.fileName || buildCleanDownloadName(g.name, 'audio.mp3');
+                a.download = mp3Name;
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 2000);
-                showToast('Descargando', `Guardando ${a.download}`, 'download');
-            } catch (_) {
-                showToast('Error al descargar', 'No se pudo descargar el archivo de audio.', 'alert-circle');
+                setTimeout(() => URL.revokeObjectURL(url), 2500);
+                showToast('Descarga lista', `Se descargó ${mp3Name}`, 'download');
+            } catch (err) {
+                console.error('Error al descargar en MP3:', err);
+                showToast('Error al descargar', 'No se pudo convertir/descargar el audio en MP3.', 'alert-circle');
             }
         }
 
@@ -1383,12 +1424,14 @@
                             <button onclick="deleteGreeting('${g.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Eliminar">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
+                        </div>
+                    </div>
                     ${g.message ? `<p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(g.message)}</p>` : ''}
                     ${g.audioUrl ? `
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                        <audio controls src="${g.audioUrl}" class="w-full h-10"></audio>
+                        <audio controls preload="metadata" src="${g.audioUrl}" class="w-full h-10"></audio>
                         <button onclick="downloadGreeting('${g.id}')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition flex items-center justify-center gap-1.5 shrink-0">
-                            <i data-lucide="download" class="w-4 h-4"></i> Descargar
+                            <i data-lucide="download" class="w-4 h-4"></i> Descargar MP3
                         </button>
                     </div>
                     ` : ''}
