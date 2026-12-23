@@ -306,12 +306,12 @@
                     </div>
 
                     <div>
-                        <label for="greetingMessage" class="block text-xs font-bold text-slate-700 mb-1">Mensaje (opcional)</label>
-                        <textarea id="greetingMessage" rows="2" placeholder="¡Felices fiestas para todo el equipo de la radio!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
+                        <label for="greetingMessage" class="block text-xs font-bold text-slate-700 mb-1">Mensaje escrito (o acompaña tu audio)</label>
+                        <textarea id="greetingMessage" rows="3" placeholder="¡Felices fiestas para todo el equipo de la radio!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
                     </div>
 
                     <div class="space-y-2">
-                        <label class="block text-xs font-bold text-slate-700">Audio del saludo *</label>
+                        <label class="block text-xs font-bold text-slate-700">Audio del saludo <span class="text-slate-400 font-normal">(opcional si escribes un mensaje)</span></label>
                         <div class="flex flex-wrap items-center gap-2">
                             <label class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
                                 <i data-lucide="upload" class="w-4 h-4"></i>
@@ -1199,8 +1199,9 @@
             const to = document.getElementById('greetingTo').value.trim();
             const message = document.getElementById('greetingMessage').value.trim();
 
-            if (!pendingAudioBlob) {
-                showToast('Falta el audio', 'Sube un archivo de audio o graba tu saludo antes de publicar.', 'alert-circle');
+            if (!pendingAudioBlob && !message) {
+                showToast('Falta tu saludo', 'Escribe un mensaje navideño o sube/graba un audio antes de publicar.', 'alert-circle');
+                document.getElementById('greetingMessage')?.focus();
                 return;
             }
 
@@ -1215,11 +1216,19 @@
                 'from-amber-500 to-emerald-600'
             ];
             const accent = accents[christmasGreetings.length % accents.length];
-            const cleanFileName = buildCleanDownloadName(name, pendingAudioName);
+            const hasAudio = Boolean(pendingAudioBlob);
+            const cleanFileName = hasAudio ? buildCleanDownloadName(name, pendingAudioName) : '';
+            const sourceType = hasAudio ? (pendingAudioType || 'Audio') : 'Mensaje';
 
             if (supabaseClient || (SUPABASE_URL && SUPABASE_ANON_KEY)) {
                 try {
-                    const { publicUrl: audioPublicUrl, safeName } = await uploadAudioToSupabase(pendingAudioBlob, cleanFileName);
+                    let audioPublicUrl = '';
+                    let safeName = '';
+                    if (hasAudio) {
+                        const uploaded = await uploadAudioToSupabase(pendingAudioBlob, cleanFileName);
+                        audioPublicUrl = uploaded.publicUrl;
+                        safeName = uploaded.safeName;
+                    }
                     const payload = {
                         name,
                         city,
@@ -1227,7 +1236,7 @@
                         message,
                         audio_url: audioPublicUrl,
                         file_name: safeName,
-                        source_type: pendingAudioType || 'Saludo',
+                        source_type: sourceType,
                         accent
                     };
 
@@ -1259,7 +1268,7 @@
                         fileName: safeName,
                         isUser: true,
                         isCloud: true,
-                        type: pendingAudioType || 'Nube',
+                        type: sourceType,
                         accent
                     });
 
@@ -1280,10 +1289,10 @@
                 }
             } else {
                 setSupabaseStatus('Modo local: Supabase no está inicializado.', 'error');
-                showToast('Modo local', 'Supabase no está inicializado; el audio solo quedará en esta pestaña.', 'info');
+                showToast('Modo local', 'Supabase no está inicializado; el saludo solo quedará en esta pestaña.', 'info');
             }
 
-            const localUrl = URL.createObjectURL(pendingAudioBlob);
+            const localUrl = hasAudio ? URL.createObjectURL(pendingAudioBlob) : '';
             christmasGreetings.unshift({
                 id: 'local-' + Date.now(),
                 name,
@@ -1295,7 +1304,7 @@
                 fileName: cleanFileName,
                 isUser: true,
                 isCloud: false,
-                type: pendingAudioType || 'Local',
+                type: hasAudio ? (pendingAudioType || 'Local') : 'Mensaje',
                 accent
             });
 
@@ -1374,15 +1383,15 @@
                             <button onclick="deleteGreeting('${g.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Eliminar">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
-                        </div>
-                    </div>
-                    ${g.message ? `<p class="text-sm text-slate-700">${escapeHtml(g.message)}</p>` : ''}
+                    ${g.message ? `<p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(g.message)}</p>` : ''}
+                    ${g.audioUrl ? `
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                         <audio controls src="${g.audioUrl}" class="w-full h-10"></audio>
                         <button onclick="downloadGreeting('${g.id}')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition flex items-center justify-center gap-1.5 shrink-0">
                             <i data-lucide="download" class="w-4 h-4"></i> Descargar
                         </button>
                     </div>
+                    ` : ''}
                 </div>
             `).join('');
             lucide.createIcons();
