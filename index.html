@@ -143,10 +143,8 @@
                 <a href="#clima" class="px-3 py-2 rounded-xl hover:bg-amber-100/70 transition">El Tiempo</a>
                 <a href="#noticias" class="px-3 py-2 rounded-xl hover:bg-rose-100/70 transition">Noticias</a>
                 <a href="#horoscopo" class="px-3 py-2 rounded-xl hover:bg-purple-100/70 transition">Horóscopo</a>
+                <a href="#poesia-dedicatorias" class="px-3 py-2 rounded-xl hover:bg-fuchsia-100/70 transition">Poesía y Pide</a>
                 <a href="#encuesta" class="px-3 py-2 rounded-xl hover:bg-indigo-100/70 transition">Encuesta</a>
-                <a href="#navidad" class="px-3 py-2 rounded-xl bg-red-50 text-red-700 hover:bg-red-100 transition flex items-center gap-1.5">
-                    <span>🎄</span> Saludos de Navidad
-                </a>
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -173,16 +171,13 @@
                     Música, versos y alegría que acompañan tu día
                 </h1>
                 <p class="text-white/95 text-sm sm:text-base font-medium max-w-2xl">
-                    Conéctate a nuestra señal en vivo, revisa el pronóstico de todo Chile, lee noticias nacionales y musicales, consulta tu horóscopo y envía tu saludo navideño en audio.
+                    Conéctate a nuestra señal en vivo, revisa el pronóstico de todo Chile, lee noticias nacionales y musicales, consulta tu horóscopo y pide tu canción con dedicatoria al aire.
                 </p>
                 <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
                     <button id="heroPlayBtn" onclick="toggleRadio()" class="px-6 py-3.5 rounded-2xl bg-white text-slate-900 font-display font-bold text-base shadow-lg hover:scale-[1.02] active:scale-95 transition flex items-center gap-2.5">
                         <i id="heroPlayIcon" data-lucide="play" class="w-5 h-5 fill-current text-rose-600"></i>
                         <span id="heroPlayText">Reproducir Radio en Vivo</span>
                     </button>
-                    <a href="#navidad" class="px-5 py-3.5 rounded-2xl bg-slate-950/25 hover:bg-slate-950/35 backdrop-blur-sm text-white font-display font-semibold text-sm transition flex items-center gap-2">
-                        <span>🎄</span> Subir Saludo de Navidad
-                    </a>
                 </div>
             </div>
         </div>
@@ -244,6 +239,74 @@
             <div id="zodiacGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
         </section>
 
+        <!-- Rincón de Poesía y Dedicatorias al Aire -->
+        <section id="poesia-dedicatorias" class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Verso del Día -->
+                <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-fuchsia-50 via-rose-50 to-amber-50 border border-fuchsia-200/80 p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-fuchsia-700 bg-white/90 px-3 py-1 rounded-full">
+                            <i data-lucide="feather" class="w-3.5 h-3.5"></i> Verso del Día
+                        </span>
+                        <button type="button" onclick="cyclePoem()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-fuchsia-100 text-fuchsia-700 text-xs font-bold transition flex items-center gap-1">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Otro poema
+                        </button>
+                    </div>
+                    <h3 id="poemTitle" class="font-display text-xl font-bold text-slate-900"></h3>
+                    <p id="poemBody" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line italic"></p>
+                    <div class="pt-2 border-t border-fuchsia-200/60 flex items-center justify-between gap-2">
+                        <span id="poemAuthor" class="text-xs font-bold text-fuchsia-800"></span>
+                        <button type="button" onclick="copyPoem()" class="px-3 py-1.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar verso
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pide tu canción / Dedicatorias -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-100 px-3 py-1 rounded-full">
+                            <i data-lucide="music" class="w-3.5 h-3.5"></i> Cabina en Vivo
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Pide tu Canción y Dedicatoria</h2>
+                        <p class="text-sm text-slate-600">Envía un tema y un saludo para que nuestro locutor lo lea al aire.</p>
+                    </div>
+
+                    <form id="dedicationForm" onsubmit="submitDedication(event)" class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="dedName" class="block text-xs font-bold text-slate-700 mb-1">Tu nombre *</label>
+                                <input id="dedName" type="text" required placeholder="Ej: Camila Rojas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+                            </div>
+                            <div>
+                                <label for="dedCity" class="block text-xs font-bold text-slate-700 mb-1">Ciudad / Comuna *</label>
+                                <input id="dedCity" type="text" required placeholder="Ej: Rancagua" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="dedSong" class="block text-xs font-bold text-slate-700 mb-1">Canción o artista *</label>
+                                <input id="dedSong" type="text" required placeholder="Ej: Gracias a la vida — Violeta Parra" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+                            </div>
+                            <div>
+                                <label for="dedTo" class="block text-xs font-bold text-slate-700 mb-1">Para quién es</label>
+                                <input id="dedTo" type="text" placeholder="Ej: Mi familia en Valdivia" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="dedMessage" class="block text-xs font-bold text-slate-700 mb-1">Mensaje al aire</label>
+                            <textarea id="dedMessage" rows="2" placeholder="Escribe un breve saludo..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
+                        </div>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-fuchsia-600 text-white font-display font-semibold text-sm shadow hover:brightness-105 transition inline-flex items-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i> Enviar dedicatoria
+                        </button>
+                    </form>
+
+                    <div id="dedicationsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-64 overflow-y-auto custom-scroll pr-1"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- Encuesta Semanal Interactiva -->
         <section id="encuesta" class="glass-card rounded-[2rem] p-6 sm:p-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -268,78 +331,6 @@
                 <div class="sm:col-span-7">
                     <p id="pollFootNote" class="text-xs text-slate-500">Escribe tu nombre y elige una opción para registrar tu voto y ver los resultados en vivo.</p>
                 </div>
-            </div>
-        </section>
-
-        <!-- Saludos de Navidad en Audio -->
-        <section id="navidad" class="festive-card rounded-[2rem] p-6 sm:p-8 space-y-6 relative overflow-hidden">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 relative z-10">
-                <div>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-700 bg-red-100 px-3 py-1 rounded-full">
-                        🎄 Especial de Temporada
-                    </span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">Saludos de Navidad en Audio</h2>
-                    <p class="text-sm text-slate-600">Sube o graba tu saludo navideño, escúchalo en el muro y descárgalo cuando quieras.</p>
-                </div>
-                <span id="greetingsCountLabel" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-red-50 text-red-700 font-display font-semibold text-sm self-start md:self-auto">
-                    0 saludos publicados
-                </span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 relative z-10">
-                <form id="greetingForm" onsubmit="submitGreeting(event)" class="lg:col-span-5 bg-white/95 rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-sm space-y-4">
-                    <h3 class="font-display font-bold text-lg text-slate-900">Enviar tu saludo</h3>
-
-                    <div>
-                        <label for="greetingName" class="block text-xs font-bold text-slate-700 mb-1">Tu nombre *</label>
-                        <input id="greetingName" type="text" required placeholder="Ej: Camila Rojas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label for="greetingCity" class="block text-xs font-bold text-slate-700 mb-1">Ciudad / Comuna *</label>
-                            <input id="greetingCity" type="text" required placeholder="Ej: Rancagua" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
-                        </div>
-                        <div>
-                            <label for="greetingTo" class="block text-xs font-bold text-slate-700 mb-1">Dedicatoria para *</label>
-                            <input id="greetingTo" type="text" required placeholder="Ej: Mi familia en Valdivia" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="greetingMessage" class="block text-xs font-bold text-slate-700 mb-1">Mensaje escrito (o acompaña tu audio)</label>
-                        <textarea id="greetingMessage" rows="3" placeholder="¡Felices fiestas para todo el equipo de la radio!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"></textarea>
-                    </div>
-
-                    <div class="space-y-2">
-                        <label class="block text-xs font-bold text-slate-700">Audio del saludo <span class="text-slate-400 font-normal">(opcional si escribes un mensaje)</span></label>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <label class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition flex items-center gap-1.5">
-                                <i data-lucide="upload" class="w-4 h-4"></i>
-                                <span>Subir audio</span>
-                                <input id="greetingAudioFile" type="file" accept="audio/*" onchange="handleAudioFileChange(event)" class="hidden">
-                            </label>
-                            <button type="button" onclick="toggleRecording()" class="px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition flex items-center gap-1.5">
-                                <i data-lucide="mic" class="w-4 h-4"></i>
-                                <span id="recordBtnText">Grabar voz</span>
-                            </button>
-                        </div>
-
-                        <div id="pendingAudioPreview" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
-                            <div class="flex items-center justify-between gap-2 text-xs">
-                                <span id="pendingAudioName" class="font-bold text-slate-800 truncate"></span>
-                                <button type="button" onclick="clearPendingAudio()" class="text-red-600 font-bold hover:underline shrink-0">Quitar</button>
-                            </div>
-                            <audio id="pendingAudioPlayer" controls class="w-full h-9"></audio>
-                        </div>
-                    </div>
-
-                    <button id="submitGreetingBtn" type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 text-white font-display font-bold text-sm shadow-md hover:brightness-105 active:scale-[0.99] transition">
-                        Publicar Saludo de Navidad
-                    </button>
-                </form>
-
-                <div id="greetingsList" class="lg:col-span-7 space-y-4 custom-scroll max-h-[680px] overflow-y-auto pr-1"></div>
             </div>
         </section>
     </main>
@@ -439,13 +430,14 @@
         const STREAM_BASE = 'https://streaming.viphosting.cl:8236';
 
         // Configuración de Supabase
-        const SUPABASE_URL = 'https://vqnrmbxcymtfvqipxgud.supabase.co';
-        const SUPABASE_ANON_KEY = 'sb_publishable_4A7geNKgYAl6F23rdgo2AQ_kKJCH8Mx';
+        const SUPABASE_URL = 'https://wlgxqsuatxipbgfenbxx.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_eOJoTjvJBEWBbtrfORJJBA_9ajNfNba';
         const SUPABASE_BUCKET = 'saludos-navidad';
         const SUPABASE_TABLE = 'saludos_navidad';
         const SUPABASE_POLL_TABLE = 'encuesta_semanal';
         const SUPABASE_POLL_RESULTS_VIEW = 'encuesta_semanal_resultados';
-        const LOCAL_GREETINGS_KEY = 'rmp_christmas_greetings_v1';
+        const SUPABASE_DEDICATIONS_TABLE = 'dedicatorias_radio';
+        const LOCAL_DEDICATIONS_KEY = 'rmp_dedications_v1';
         const THEME_STORAGE_KEY = 'rmp_theme_mode';
         const POLL_ID = 'semana-actual';
         const POLL_VOTED_KEY = `rmp_poll_voted_${POLL_ID}`;
@@ -465,6 +457,127 @@
             if (!err) return fallback;
             const parts = [err.message, err.details, err.hint, err.code].filter(Boolean);
             return parts.length ? parts.join(' | ') : String(err);
+        }
+
+        // Rincón de Poesía y Dedicatorias al Aire
+        const poems = [
+            {
+                title: 'Cordillera de luz',
+                body: 'Cuando cae la tarde sobre el valle,\nla cordillera guarda un oro lento,\ny en cada radio encendida de la calle\nrespira el verso como un buen aliento.',
+                author: 'Antología Radio Magia y Poesía'
+            },
+            {
+                title: 'Mar de Chile',
+                body: 'Trae la espuma nombres olvidados,\npromesas que el invierno no deshizo,\ny una canción de puertos iluminados\nque vuelve a ser hogar de improviso.',
+                author: 'Versos del Sur'
+            },
+            {
+                title: 'Tarde de verano',
+                body: 'Hay tardes que se miden en aromas,\nen sombra de parrón y voz amiga,\ndonde el tiempo detiene sus palomas\ny el corazón descansa en lo que abriga.',
+                author: 'Cuaderno de Cabina'
+            }
+        ];
+        let poemIndex = 0;
+
+        function renderPoem() {
+            const p = poems[poemIndex % poems.length];
+            const titleEl = document.getElementById('poemTitle');
+            const bodyEl = document.getElementById('poemBody');
+            const authorEl = document.getElementById('poemAuthor');
+            if (titleEl) titleEl.textContent = p.title;
+            if (bodyEl) bodyEl.textContent = p.body;
+            if (authorEl) authorEl.textContent = p.author;
+        }
+
+        function cyclePoem() {
+            poemIndex = (poemIndex + 1) % poems.length;
+            renderPoem();
+        }
+
+        async function copyPoem() {
+            const p = poems[poemIndex % poems.length];
+            const text = `${p.title}\n\n${p.body}\n— ${p.author}`;
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('Verso copiado', 'Ya puedes compartirlo en tus redes.', 'check-circle-2');
+            } catch (_) {
+                showToast('Copia manual', 'Selecciona el poema para copiarlo.', 'info');
+            }
+        }
+
+        let dedicationsCache = [];
+        try {
+            const saved = localStorage.getItem(LOCAL_DEDICATIONS_KEY);
+            if (saved) dedicationsCache = JSON.parse(saved) || [];
+        } catch (_) {}
+
+        function renderDedications() {
+            const list = document.getElementById('dedicationsList');
+            if (!list) return;
+            if (!dedicationsCache.length) {
+                list.innerHTML = '<div class="sm:col-span-2 p-4 rounded-2xl bg-white/80 border border-slate-200 text-xs text-slate-500 text-center">Aún no hay dedicatorias recientes. ¡Sé el primero en pedir una canción!</div>';
+                return;
+            }
+            list.innerHTML = dedicationsCache.slice(0, 10).map(item => `
+                <article class="p-3.5 rounded-2xl bg-white border border-rose-100 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-sm text-slate-900 truncate">${escapeHtml(item.song)}</span>
+                        <span class="text-[11px] font-bold text-rose-600 shrink-0">${escapeHtml(item.city)}</span>
+                    </div>
+                    <p class="text-xs text-slate-600">De: <strong>${escapeHtml(item.name)}</strong>${item.dedicated_to ? ` · Para: <strong>${escapeHtml(item.dedicated_to)}</strong>` : ''}</p>
+                    ${item.message ? `<p class="text-xs text-slate-500 italic">“${escapeHtml(item.message)}”</p>` : ''}
+                </article>
+            `).join('');
+        }
+
+        async function loadDedicationsFromSupabase() {
+            if (!supabaseClient) {
+                renderDedications();
+                return;
+            }
+            try {
+                const { data, error } = await supabaseClient
+                    .from(SUPABASE_DEDICATIONS_TABLE)
+                    .select('id, name, city, song, dedicated_to, message, created_at')
+                    .order('created_at', { ascending: false })
+                    .limit(12);
+                if (!error && Array.isArray(data)) {
+                    dedicationsCache = data;
+                    try {
+                        localStorage.setItem(LOCAL_DEDICATIONS_KEY, JSON.stringify(dedicationsCache));
+                    } catch (_) {}
+                }
+            } catch (_) {}
+            renderDedications();
+        }
+
+        async function submitDedication(event) {
+            event.preventDefault();
+            const name = document.getElementById('dedName')?.value.trim() || '';
+            const city = document.getElementById('dedCity')?.value.trim() || '';
+            const song = document.getElementById('dedSong')?.value.trim() || '';
+            const dedicated_to = document.getElementById('dedTo')?.value.trim() || '';
+            const message = document.getElementById('dedMessage')?.value.trim() || '';
+            if (!name || !city || !song) return;
+
+            const payload = { name, city, song, dedicated_to, message };
+            dedicationsCache = [{ ...payload, created_at: new Date().toISOString() }, ...dedicationsCache];
+            try {
+                localStorage.setItem(LOCAL_DEDICATIONS_KEY, JSON.stringify(dedicationsCache));
+            } catch (_) {}
+            renderDedications();
+            document.getElementById('dedicationForm')?.reset();
+
+            if (supabaseClient) {
+                try {
+                    const { error } = await supabaseClient.from(SUPABASE_DEDICATIONS_TABLE).insert([payload]);
+                    if (error) throw error;
+                    await loadDedicationsFromSupabase();
+                } catch (err) {
+                    console.warn('Dedicatoria guardada localmente:', err);
+                }
+            }
+            showToast('¡Dedicatoria enviada!', 'Tu canción quedó en la fila de cabina.', 'music');
         }
 
         // Modo Nocturno / Día
@@ -961,525 +1074,6 @@
             modal.classList.remove('flex');
         }
 
-        // Saludos de Navidad (inicia vacío)
-        const christmasGreetings = [];
-        let pendingAudioBlob = null;
-        let pendingAudioUrl = '';
-        let pendingAudioName = '';
-        let pendingAudioType = '';
-        let mediaRecorder = null;
-        let recordedChunks = [];
-        let isRecording = false;
-
-        function sanitizeStorageKey(fileName) {
-            return (fileName || 'audio.mp3')
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[^a-z0-9._-]+/g, '-')
-                .replace(/^-+|-+$/g, '');
-        }
-
-        function buildCleanDownloadName(name, fileName) {
-            const safePerson = sanitizeStorageKey(name || 'oyente') || 'oyente';
-            const extMatch = (fileName || '').match(/\.(mp3|wav|m4a|ogg|webm|aac)$/i);
-            const ext = extMatch ? extMatch[1].toLowerCase() : 'mp3';
-            return `saludo-navidad-${safePerson}.${ext}`;
-        }
-
-        function setSupabaseStatus(text, tone = 'info') {
-            const banner = document.getElementById('supabaseStatusBanner');
-            const label = document.getElementById('supabaseStatusText');
-            if (!banner || !label) return;
-            label.textContent = text;
-            banner.className = 'relative z-10 rounded-2xl px-4 py-3 text-xs font-medium border flex flex-col sm:flex-row sm:items-center justify-between gap-2 ' + (
-                tone === 'ok'
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                    : tone === 'error'
-                        ? 'bg-red-50 border-red-200 text-red-900'
-                        : 'bg-amber-50 border-amber-200 text-amber-900'
-            );
-        }
-
-        async function testSupabaseConnection() {
-            if (!supabaseClient) {
-                setSupabaseStatus('Supabase no está inicializado. Revisa la URL y la API key.', 'error');
-                return;
-            }
-            setSupabaseStatus('Probando tabla saludos_navidad y bucket saludos-navidad...', 'info');
-            try {
-                const { error: dbErr } = await supabaseClient
-                    .from(SUPABASE_TABLE)
-                    .select('id')
-                    .limit(1);
-                if (dbErr) {
-                    const msg = formatSupabaseError(dbErr);
-                    const hint = msg.toLowerCase().includes('schema cache') || msg.toLowerCase().includes('does not exist')
-                        ? ' Revisa que la tabla saludos_navidad exista en el esquema public.'
-                        : msg.toLowerCase().includes('permission') || msg.toLowerCase().includes('row-level security')
-                            ? ' Activa la policy SELECT pública en RLS para saludos_navidad.'
-                            : '';
-                    setSupabaseStatus(`Error en tabla "${SUPABASE_TABLE}": ${msg}.${hint}`, 'error');
-                    showToast('Error en tabla', msg + hint, 'alert-circle');
-                    return;
-                }
-
-                const { error: stErr } = await supabaseClient.storage
-                    .from(SUPABASE_BUCKET)
-                    .list('', { limit: 1 });
-                if (stErr) {
-                    const msg = formatSupabaseError(stErr);
-                    setSupabaseStatus(`Tabla OK, pero error en Storage "${SUPABASE_BUCKET}": ${msg}`, 'error');
-                    showToast('Error en Storage', msg, 'alert-circle');
-                    return;
-                }
-
-                setSupabaseStatus('Supabase conectado: tabla y bucket accesibles.', 'ok');
-                showToast('Conexión OK', 'Supabase está listo para guardar saludos.', 'check-circle-2');
-            } catch (err) {
-                const msg = formatSupabaseError(err, 'No se pudo conectar a Supabase.');
-                setSupabaseStatus(`Fallo de red/CORS con Supabase: ${msg}`, 'error');
-                showToast('Error de red', msg, 'alert-circle');
-            }
-        }
-        async function insertGreetingViaRest(payload) {
-            const url = `${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}`;
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'apikey': SUPABASE_ANON_KEY,
-                    'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-                    'Content-Type': 'application/json',
-                    'Prefer': 'return=representation'
-                },
-                body: JSON.stringify(payload)
-            });
-            if (!res.ok) {
-                const errText = await res.text().catch(() => '');
-                throw new Error(`REST ${res.status}: ${errText || 'Error al insertar en saludos_navidad'}`);
-            }
-            const rows = await res.json();
-            return Array.isArray(rows) ? rows[0] : rows;
-        }
-
-        async function uploadAudioToSupabase(blob, fileName) {
-            const safeName = sanitizeStorageKey(fileName);
-            const storagePath = `navidad/${Date.now()}-${safeName}`;
-            const contentType = blob.type || 'audio/mpeg';
-
-            if (supabaseClient) {
-                const { error } = await supabaseClient.storage
-                    .from(SUPABASE_BUCKET)
-                    .upload(storagePath, blob, { contentType, upsert: false });
-                if (error) {
-                    throw new Error(`Storage (${SUPABASE_BUCKET}): ${formatSupabaseError(error)}`);
-                }
-            } else {
-                const uploadUrl = `${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${storagePath}`;
-                const res = await fetch(uploadUrl, {
-                    method: 'POST',
-                    headers: {
-                        'apikey': SUPABASE_ANON_KEY,
-                        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
-                        'Content-Type': contentType
-                    },
-                    body: blob
-                });
-                if (!res.ok) {
-                    const errText = await res.text().catch(() => '');
-                    throw new Error(`Storage REST ${res.status}: ${errText || 'Error al subir audio'}`);
-                }
-            }
-
-            const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${storagePath}`;
-            return { publicUrl, safeName };
-        }
-
-        function saveLocalGreetingsBackup() {
-            try {
-                const serializable = christmasGreetings
-                    .filter(g => g.isCloud && g.audioUrl)
-                    .map(g => ({
-                        id: g.id,
-                        name: g.name,
-                        city: g.city,
-                        to: g.to,
-                        message: g.message,
-                        date: g.date,
-                        audioUrl: g.audioUrl,
-                        fileName: g.fileName,
-                        type: g.type,
-                        accent: g.accent
-                    }));
-                localStorage.setItem(LOCAL_GREETINGS_KEY, JSON.stringify(serializable));
-            } catch (_) {}
-        }
-
-        function loadLocalGreetingsBackup() {
-            try {
-                const raw = localStorage.getItem(LOCAL_GREETINGS_KEY);
-                if (!raw) return [];
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) ? parsed.map(g => ({ ...g, isUser: true, isCloud: true })) : [];
-            } catch (_) {
-                return [];
-            }
-        }
-
-        async function loadGreetingsFromSupabase() {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from(SUPABASE_TABLE)
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
-                if (error) throw error;
-
-                if (Array.isArray(data)) {
-                    const cloudGreetings = data.map(row => ({
-                        id: row.id,
-                        name: row.name,
-                        city: row.city,
-                        to: row.dedicated_to,
-                        message: row.message || '',
-                        date: new Date(row.created_at).toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' }),
-                        audioUrl: row.audio_url,
-                        fileName: row.file_name || buildCleanDownloadName(row.name, 'audio.mp3'),
-                        isUser: true,
-                        isCloud: true,
-                        type: row.source_type || 'Nube',
-                        accent: row.accent || 'from-red-500 to-amber-500'
-                    }));
-                    christmasGreetings.splice(0, christmasGreetings.length, ...cloudGreetings);
-                    saveLocalGreetingsBackup();
-                    renderGreetings();
-                    setSupabaseStatus(`Conectado a Supabase (${cloudGreetings.length} saludos en la nube).`, 'ok');
-                }
-            } catch (err) {
-                console.warn('Error cargando saludos desde Supabase:', err);
-                const detail = err?.message || 'Revisa RLS o el nombre de la tabla saludos_navidad.';
-                setSupabaseStatus(`Error leyendo Supabase: ${detail}`, 'error');
-                showToast('Aviso Supabase', `Lectura falló: ${detail}`, 'alert-circle');
-            }
-        }
-
-        function handleAudioFileChange(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            clearPendingAudio(false);
-            pendingAudioBlob = file;
-            pendingAudioName = file.name;
-            pendingAudioType = 'Archivo';
-            pendingAudioUrl = URL.createObjectURL(file);
-            showPendingAudioPreview();
-        }
-
-        function showPendingAudioPreview() {
-            const wrap = document.getElementById('pendingAudioPreview');
-            const player = document.getElementById('pendingAudioPlayer');
-            const label = document.getElementById('pendingAudioName');
-            label.textContent = pendingAudioName || 'saludo.webm';
-            player.src = pendingAudioUrl;
-            wrap.classList.remove('hidden');
-        }
-
-        function clearPendingAudio(resetInput = true) {
-            if (pendingAudioUrl && pendingAudioUrl.startsWith('blob:')) {
-                URL.revokeObjectURL(pendingAudioUrl);
-            }
-            pendingAudioBlob = null;
-            pendingAudioUrl = '';
-            pendingAudioName = '';
-            pendingAudioType = '';
-            document.getElementById('pendingAudioPreview').classList.add('hidden');
-            document.getElementById('pendingAudioPlayer').src = '';
-            if (resetInput) {
-                document.getElementById('greetingAudioFile').value = '';
-            }
-        }
-
-        async function toggleRecording() {
-            const btnText = document.getElementById('recordBtnText');
-            if (!isRecording) {
-                try {
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    recordedChunks = [];
-                    mediaRecorder = new MediaRecorder(stream);
-                    mediaRecorder.ondataavailable = e => {
-                        if (e.data.size > 0) recordedChunks.push(e.data);
-                    };
-                    mediaRecorder.onstop = () => {
-                        const blob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-                        clearPendingAudio();
-                        pendingAudioBlob = blob;
-                        pendingAudioName = `grabacion-${Date.now()}.webm`;
-                        pendingAudioType = 'Grabación';
-                        pendingAudioUrl = URL.createObjectURL(blob);
-                        showPendingAudioPreview();
-                        stream.getTracks().forEach(t => t.stop());
-                    };
-                    mediaRecorder.start();
-                    isRecording = true;
-                    btnText.textContent = 'Detener';
-                    showToast('Grabando', 'Habla cerca del micrófono para tu saludo.', 'mic');
-                } catch (_) {
-                    showToast('Micrófono no disponible', 'Permite el acceso al micrófono o sube un archivo.', 'alert-circle');
-                }
-            } else {
-                mediaRecorder?.stop();
-                isRecording = false;
-                btnText.textContent = 'Grabar voz';
-            }
-        }
-
-        async function submitGreeting(event) {
-            event.preventDefault();
-            const name = document.getElementById('greetingName').value.trim();
-            const city = document.getElementById('greetingCity').value.trim();
-            const to = document.getElementById('greetingTo').value.trim();
-            const message = document.getElementById('greetingMessage').value.trim();
-
-            if (!pendingAudioBlob && !message) {
-                showToast('Falta tu saludo', 'Escribe un mensaje navideño o sube/graba un audio antes de publicar.', 'alert-circle');
-                document.getElementById('greetingMessage')?.focus();
-                return;
-            }
-
-            const submitBtn = document.getElementById('submitGreetingBtn');
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Guardando...';
-
-            const accents = [
-                'from-red-500 to-amber-500',
-                'from-emerald-600 to-teal-500',
-                'from-rose-600 to-red-500',
-                'from-amber-500 to-emerald-600'
-            ];
-            const accent = accents[christmasGreetings.length % accents.length];
-            const hasAudio = Boolean(pendingAudioBlob);
-            const cleanFileName = hasAudio ? buildCleanDownloadName(name, pendingAudioName) : '';
-            const sourceType = hasAudio ? (pendingAudioType || 'Audio') : 'Mensaje';
-
-            if (supabaseClient || (SUPABASE_URL && SUPABASE_ANON_KEY)) {
-                try {
-                    let audioPublicUrl = '';
-                    let safeName = '';
-                    if (hasAudio) {
-                        const uploaded = await uploadAudioToSupabase(pendingAudioBlob, cleanFileName);
-                        audioPublicUrl = uploaded.publicUrl;
-                        safeName = uploaded.safeName;
-                    }
-                    const payload = {
-                        name,
-                        city,
-                        dedicated_to: to,
-                        message,
-                        audio_url: audioPublicUrl,
-                        file_name: safeName,
-                        source_type: sourceType,
-                        accent
-                    };
-
-                    let insertedRow = null;
-                    const { data: sdkRow, error: insertError } = await supabaseClient
-                        .from(SUPABASE_TABLE)
-                        .insert([payload])
-                        .select()
-                        .single();
-
-                    if (insertError) {
-                        try {
-                            insertedRow = await insertGreetingViaRest(payload);
-                        } catch (_) {
-                            throw new Error(`Tabla (${SUPABASE_TABLE}): ${formatSupabaseError(insertError)}`);
-                        }
-                    } else {
-                        insertedRow = sdkRow;
-                    }
-
-                    christmasGreetings.unshift({
-                        id: insertedRow.id,
-                        name,
-                        city,
-                        to,
-                        message,
-                        date: 'Ahora mismo',
-                        audioUrl: audioPublicUrl,
-                        fileName: safeName,
-                        isUser: true,
-                        isCloud: true,
-                        type: sourceType,
-                        accent
-                    });
-
-                    saveLocalGreetingsBackup();
-                    document.getElementById('greetingForm').reset();
-                    clearPendingAudio();
-                    renderGreetings();
-                    setSupabaseStatus('Saludo guardado en Supabase correctamente.', 'ok');
-                    showToast('¡Guardado en la nube!', `Tu saludo ya está disponible para todos los oyentes, ${name}.`, 'gift');
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Publicar Saludo de Navidad';
-                    return;
-                } catch (err) {
-                    console.error('Error subiendo a Supabase:', err);
-                    const msg = err?.message || 'Error desconocido al conectar con Supabase.';
-                    setSupabaseStatus(`No se pudo guardar en la nube: ${msg}`, 'error');
-                    showToast('Error Supabase', `${msg} (Se guardó solo en esta pestaña).`, 'alert-circle');
-                }
-            } else {
-                setSupabaseStatus('Modo local: Supabase no está inicializado.', 'error');
-                showToast('Modo local', 'Supabase no está inicializado; el saludo solo quedará en esta pestaña.', 'info');
-            }
-
-            const localUrl = hasAudio ? URL.createObjectURL(pendingAudioBlob) : '';
-            christmasGreetings.unshift({
-                id: 'local-' + Date.now(),
-                name,
-                city,
-                to,
-                message,
-                date: 'Ahora mismo (local)',
-                audioUrl: localUrl,
-                fileName: cleanFileName,
-                isUser: true,
-                isCloud: false,
-                type: hasAudio ? (pendingAudioType || 'Local') : 'Mensaje',
-                accent
-            });
-
-            document.getElementById('greetingForm').reset();
-            clearPendingAudio();
-            renderGreetings();
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Publicar Saludo de Navidad';
-        }
-
-        async function deleteGreeting(id) {
-            const idx = christmasGreetings.findIndex(g => String(g.id) === String(id));
-            if (idx === -1) return;
-            const target = christmasGreetings[idx];
-
-            if (target.isCloud && supabaseClient) {
-                try {
-                    const { error } = await supabaseClient.from(SUPABASE_TABLE).delete().eq('id', target.id);
-                    if (error) throw error;
-                } catch (err) {
-                    showToast('Aviso', 'No se pudo borrar de la nube: ' + (err?.message || ''), 'alert-circle');
-                }
-            }
-
-            christmasGreetings.splice(idx, 1);
-            saveLocalGreetingsBackup();
-            renderGreetings();
-        }
-
-        async function downloadGreeting(id) {
-            const g = christmasGreetings.find(item => String(item.id) === String(id));
-            if (!g || !g.audioUrl) return;
-            const baseName = (g.fileName || buildCleanDownloadName(g.name, 'audio.mp3')).replace(/\.[^.]+$/, '');
-            const mp3Name = `${baseName}.mp3`;
-            try {
-                showToast('Preparando MP3', `Convirtiendo "${mp3Name}"...`, 'loader');
-                const res = await fetch(g.audioUrl);
-                if (!res.ok) throw new Error('No se pudo obtener el audio.');
-                const blob = await res.blob();
-
-                let outputBlob = blob;
-                const isAlreadyMp3 = blob.type === 'audio/mpeg' || blob.type === 'audio/mp3' || /\.mp3(\?|$)/i.test(g.audioUrl);
-                if (!isAlreadyMp3 && window.lamejs) {
-                    const arrayBuffer = await blob.arrayBuffer();
-                    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                    const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
-                    const channels = Math.min(audioBuffer.numberOfChannels, 2);
-                    const sampleRate = audioBuffer.sampleRate;
-                    const mp3Encoder = new lamejs.Mp3Encoder(channels, sampleRate, 128);
-                    const floatTo16Bit = (floatArr) => {
-                        const out = new Int16Array(floatArr.length);
-                        for (let i = 0; i < floatArr.length; i++) {
-                            const s = Math.max(-1, Math.min(1, floatArr[i]));
-                            out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
-                        }
-                        return out;
-                    };
-                    const left = floatTo16Bit(audioBuffer.getChannelData(0));
-                    const right = channels > 1 ? floatTo16Bit(audioBuffer.getChannelData(1)) : null;
-                    const blockSize = 1152;
-                    const mp3Data = [];
-                    for (let i = 0; i < left.length; i += blockSize) {
-                        const leftChunk = left.subarray(i, i + blockSize);
-                        const mp3buf = channels > 1
-                            ? mp3Encoder.encodeBuffer(leftChunk, right.subarray(i, i + blockSize))
-                            : mp3Encoder.encodeBuffer(leftChunk);
-                        if (mp3buf.length > 0) mp3Data.push(mp3buf);
-                    }
-                    const flushBuf = mp3Encoder.flush();
-                    if (flushBuf.length > 0) mp3Data.push(flushBuf);
-                    outputBlob = new Blob(mp3Data, { type: 'audio/mpeg' });
-                    if (audioCtx.close) await audioCtx.close();
-                }
-
-                const url = URL.createObjectURL(outputBlob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = mp3Name;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 2500);
-                showToast('Descarga lista', `Se descargó ${mp3Name}`, 'download');
-            } catch (err) {
-                console.error('Error al descargar en MP3:', err);
-                showToast('Error al descargar', 'No se pudo convertir/descargar el audio en MP3.', 'alert-circle');
-            }
-        }
-
-        function renderGreetings() {
-            const countLabel = document.getElementById('greetingsCountLabel');
-            const list = document.getElementById('greetingsList');
-            if (!countLabel || !list) return;
-            countLabel.textContent = `${christmasGreetings.length} ${christmasGreetings.length === 1 ? 'saludo publicado' : 'saludos publicados'}`;
-
-            if (!christmasGreetings.length) {
-                list.innerHTML = `
-                    <div class="p-8 rounded-3xl bg-white/80 border border-dashed border-amber-300 text-center space-y-2">
-                        <p class="font-display font-bold text-lg text-slate-800">Aún no hay saludos publicados</p>
-                        <p class="text-xs text-slate-500">Sé la primera persona en subir o grabar un saludo navideño.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            list.innerHTML = christmasGreetings.map(g => `
-                <div class="p-5 rounded-3xl bg-white border border-amber-200/80 shadow-sm space-y-3">
-                    <div class="flex flex-wrap items-start justify-between gap-2">
-                        <div>
-                            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r ${g.accent} text-white">${g.type || 'Saludo'}</span>
-                            <h4 class="font-display font-bold text-lg text-slate-900 mt-1">${escapeHtml(g.name)} <span class="text-xs font-sans font-medium text-slate-500">• ${escapeHtml(g.city)}</span></h4>
-                            <p class="text-xs font-semibold text-red-700">Para: ${escapeHtml(g.to)}</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-[11px] text-slate-400">${escapeHtml(g.date)}</span>
-                            <button onclick="deleteGreeting('${g.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Eliminar">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                    </div>
-                    ${g.message ? `<p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(g.message)}</p>` : ''}
-                    ${g.audioUrl ? `
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                        <audio controls preload="metadata" src="${g.audioUrl}" class="w-full h-10"></audio>
-                        <button onclick="downloadGreeting('${g.id}')" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition flex items-center justify-center gap-1.5 shrink-0">
-                            <i data-lucide="download" class="w-4 h-4"></i> Descargar MP3
-                        </button>
-                    </div>
-                    ` : ''}
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -1513,14 +1107,11 @@
             loadWeatherData();
             renderNews();
             renderZodiac();
+            renderPoem();
+            renderDedications();
+            loadDedicationsFromSupabase();
             renderPoll();
             loadPollVotesFromSupabase();
-            const cached = loadLocalGreetingsBackup();
-            if (cached.length) {
-                christmasGreetings.push(...cached);
-            }
-            renderGreetings();
-            loadGreetingsFromSupabase();
             fetchNowPlayingMetadata();
             setInterval(fetchNowPlayingMetadata, 20000);
             lucide.createIcons();
